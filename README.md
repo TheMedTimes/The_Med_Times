@@ -1,2 +1,3 @@
-# The_Med_Times
-Starting as a MBBS daily crossword
+# TheMedTimes Crossword
+
+The daily crossword for MBBS students.

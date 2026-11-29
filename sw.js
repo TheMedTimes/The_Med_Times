@@ -1,4 +1,4 @@
-const CACHE_NAME = 'themedtimes-v24';
+const CACHE_NAME = 'themedtimes-v25';
 
 // App shell — always cached locally
 const ASSETS = [

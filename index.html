@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>TheMedTimes — MBBS Daily Crossword</title>
+<title>TheMedTimes Crossword — MBBS Daily Crossword</title>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
@@ -28,7 +28,7 @@
       if(window.Sentry){
         Sentry.onLoad(function(){
           Sentry.init({
-            release:'themedtimes@1.0.0',
+            release:'themedtimes-crossword@1.0.0',
             environment:'production',
             tracesSampleRate:0.1,
           });
@@ -56,6 +56,8 @@
   .start-card-icon .ic svg{stroke:var(--accent);}
   #auth-screen{align-items:center;justify-content:center;padding:32px 24px 48px;min-height:100svh;min-height:100dvh;position:relative;overflow-y:auto;}
   .auth-content{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;width:100%;max-width:360px;}
+  .logo-sub{display:block;font-family:var(--font-body);font-size:.32em;font-weight:700;letter-spacing:.32em;text-transform:uppercase;margin-top:.5em;color:var(--text-muted);}
+  .logo .logo-sub{font-size:8px;letter-spacing:2.5px;margin-top:3px;}
   .auth-logo{font-family:var(--font-display);font-size:clamp(36px,11vw,56px);font-weight:900;color:var(--accent);letter-spacing:-1px;line-height:1;text-align:center;margin-bottom:8px;}
   .auth-tagline{font-size:14px;color:var(--text-muted);text-align:center;margin-bottom:40px;line-height:1.5;}
   .auth-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:28px 24px;width:100%;box-shadow:0 4px 24px rgba(0,0,0,0.07);margin-bottom:16px;}
@@ -282,7 +284,7 @@
 <body>
 
 <div class="loading-wrap" id="loading">
-  <div class="loading-logo">TheMedTimes</div>
+  <div class="loading-logo">TheMedTimes<span class="logo-sub">Crossword</span></div>
   <div class="loading-spinner" id="loading-spinner"></div>
   <div id="loading-stuck" style="display:none;text-align:center;padding:0 24px;">
     <div style="font-size:13px;color:var(--text-muted);margin-bottom:14px;">Taking longer than usual…</div>
@@ -293,7 +295,7 @@
 <div id="auth-screen" class="screen">
   <div class="start-bg-grid" id="auth-bg-grid"></div>
   <div class="auth-content">
-    <div class="auth-logo">TheMedTimes</div>
+    <div class="auth-logo">TheMedTimes<span class="logo-sub">Crossword</span></div>
     <div class="auth-tagline">The daily crossword for MBBS students</div>
     <div class="auth-card">
       <div class="auth-mode-title">Welcome</div>
@@ -311,7 +313,7 @@
 <div id="college-screen" class="screen">
   <div class="start-bg-grid" id="college-bg-grid"></div>
   <div class="auth-content" style="position:relative;z-index:1;">
-    <div class="auth-logo">TheMedTimes</div>
+    <div class="auth-logo">TheMedTimes<span class="logo-sub">Crossword</span></div>
     <div class="auth-tagline">One quick thing before you play</div>
     <div class="auth-card">
       <div class="auth-mode-title">About You</div>
@@ -350,11 +352,11 @@
     <button class="start-icon-btn" onclick="openSettingsModal()" title="Settings"><span class="ic" data-lucide="settings" style="width:20px;height:20px;"></span></button>
   </div>
   <div class="coming-soon-inner">
-    <div class="coming-soon-logo">TheMedTimes</div>
+    <div class="coming-soon-logo">TheMedTimes<span class="logo-sub">Crossword</span></div>
     <div class="coming-soon-badge">Coming Soon</div>
     <div class="coming-soon-icon"><span class="ic" data-lucide="clock" style="width:56px;height:56px;"></span></div>
     <div class="coming-soon-title">We're Working On It</div>
-    <div class="coming-soon-sub">TheMedTimes currently has daily crosswords for 2nd year MBBS students. Puzzles for your year are on the way!</div>
+    <div class="coming-soon-sub">TheMedTimes Crossword currently has daily crosswords for 2nd year MBBS students. Puzzles for your year are on the way!</div>
     <div class="coming-soon-card">
       <div class="coming-soon-year" id="coming-soon-year-label">—</div>
       <div class="coming-soon-card-sub">Puzzles for this year are in development. Check back soon.</div>
@@ -374,7 +376,7 @@
   </div>
   <div class="start-content">
     <div class="start-badge">Daily Puzzle</div>
-    <div class="start-logo">TheMedTimes</div>
+    <div class="start-logo">TheMedTimes<span class="logo-sub">Crossword</span></div>
     <div class="start-tagline">The daily crossword for MBBS students</div>
     <div class="start-card">
       <div class="start-card-row"><div class="start-card-icon"><span class="ic" data-lucide="calendar" style="width:20px;height:20px;"></span></div><div><div class="start-card-label">Today's Date</div><div class="start-card-value" id="start-date">—</div></div></div>
@@ -410,7 +412,7 @@
   <header>
     <div class="header-left">
       <button class="archive-back-btn" onclick="exitArchiveMode()">← Back</button>
-      <div class="logo" onclick="goToStart()">TheMedTimes</div>
+      <div class="logo" onclick="goToStart()">TheMedTimes<span class="logo-sub">Crossword</span></div>
       <div class="date-label" id="date-label"></div>
       <div class="archive-badge">Yesterday's Puzzle</div>
     </div>

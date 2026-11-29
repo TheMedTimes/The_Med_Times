@@ -1,7 +1,7 @@
 {
-  "name": "TheMedTimes",
-  "short_name": "TheMedTimes",
-  "description": "The daily crossword built for 2nd Year MBBS students",
+  "name": "TheMedTimes Crossword",
+  "short_name": "MedTimes",
+  "description": "TheMedTimes Crossword — the daily crossword built for MBBS students",
   "start_url": "/The_Med_Times/",
   "scope": "/The_Med_Times/",
   "display": "standalone",
