@@ -1,0 +1,640 @@
+{
+ "schema_version": 1,
+ "generated_by": "tools/content.py build-index (do not edit by hand)",
+ "topics": [
+  {
+   "slug": "adrenergic-agonists-and-antagonists",
+   "name": "Adrenergic Agonists and Antagonists",
+   "description": ""
+  },
+  {
+   "slug": "antiepileptics",
+   "name": "Antiepileptics",
+   "description": ""
+  },
+  {
+   "slug": "antigens",
+   "name": "Antigens",
+   "description": ""
+  },
+  {
+   "slug": "antihypertensive-drugs",
+   "name": "Antihypertensive Drugs",
+   "description": ""
+  },
+  {
+   "slug": "antiparkinsonian-drugs",
+   "name": "Antiparkinsonian Drugs",
+   "description": ""
+  },
+  {
+   "slug": "bacterial-meningitis",
+   "name": "Bacterial Meningitis",
+   "description": ""
+  },
+  {
+   "slug": "bacterial-pharyngitis",
+   "name": "Bacterial Pharyngitis",
+   "description": ""
+  },
+  {
+   "slug": "bloodstream-and-cardiovascular-system-infections",
+   "name": "Bloodstream and Cardiovascular System Infections",
+   "description": ""
+  },
+  {
+   "slug": "calcium-channel-blockers",
+   "name": "Calcium Channel Blockers",
+   "description": ""
+  },
+  {
+   "slug": "corticosteroids",
+   "name": "Corticosteroids",
+   "description": ""
+  },
+  {
+   "slug": "cvs-pathology",
+   "name": "CVS Pathology",
+   "description": ""
+  },
+  {
+   "slug": "disorders-of-leucocytes-and-lymphoreticular-tissues",
+   "name": "Disorders of Leucocytes and Lymphoreticular Tissues",
+   "description": ""
+  },
+  {
+   "slug": "drugs-for-constipation-diarrhea-ibs-inflammatory-bowel-disorders-biliary-and-pancreatic-diseases",
+   "name": "Drugs for Constipation, Diarrhea, IBS, Inflammatory Bowel Disorders, Biliary and Pancreatic Diseases",
+   "description": ""
+  },
+  {
+   "slug": "drugs-modulating-autacoids",
+   "name": "Drugs Modulating Autacoids",
+   "description": ""
+  },
+  {
+   "slug": "drugs-used-in-peptic-ulcer-and-gerd",
+   "name": "Drugs used in Peptic Ulcer and GERD",
+   "description": ""
+  },
+  {
+   "slug": "drugs-used-in-psychiatric-disorders",
+   "name": "Drugs used in Psychiatric Disorders",
+   "description": ""
+  },
+  {
+   "slug": "emetics-antiemetics-and-prokinetic-agents",
+   "name": "Emetics, Antiemetics and Prokinetic Agents",
+   "description": ""
+  },
+  {
+   "slug": "general-bacterio",
+   "name": "General Bacterio",
+   "description": ""
+  },
+  {
+   "slug": "git-pharmacology",
+   "name": "GIT Pharmacology",
+   "description": ""
+  },
+  {
+   "slug": "haematology",
+   "name": "Haematology",
+   "description": ""
+  },
+  {
+   "slug": "hematinics",
+   "name": "Hematinics",
+   "description": ""
+  },
+  {
+   "slug": "hypolipidemic-drugs",
+   "name": "Hypolipidemic Drugs",
+   "description": ""
+  },
+  {
+   "slug": "innate-and-acquired-immunity",
+   "name": "Innate and Acquired Immunity",
+   "description": ""
+  },
+  {
+   "slug": "insulin-and-oral-antidiabetic-drugs",
+   "name": "Insulin and Oral Antidiabetic Drugs",
+   "description": ""
+  },
+  {
+   "slug": "intestinal-helminthic-infections",
+   "name": "Intestinal Helminthic Infections",
+   "description": ""
+  },
+  {
+   "slug": "liver-failure",
+   "name": "Liver Failure",
+   "description": ""
+  },
+  {
+   "slug": "liver-pathology",
+   "name": "Liver Pathology",
+   "description": ""
+  },
+  {
+   "slug": "lung-pathology",
+   "name": "Lung Pathology",
+   "description": ""
+  },
+  {
+   "slug": "microbiology-of-tuberculosis",
+   "name": "Microbiology of Tuberculosis",
+   "description": ""
+  },
+  {
+   "slug": "myxovirus-infections-of-respiratory-tract",
+   "name": "Myxovirus Infections of Respiratory Tract",
+   "description": ""
+  },
+  {
+   "slug": "nsaids",
+   "name": "NSAIDs",
+   "description": ""
+  },
+  {
+   "slug": "opioid-agonists-and-antagonists",
+   "name": "Opioid Agonists and Antagonists",
+   "description": ""
+  },
+  {
+   "slug": "parasitic-and-fungal-infections-of-cns",
+   "name": "Parasitic and Fungal Infections of CNS",
+   "description": ""
+  },
+  {
+   "slug": "parasitic-infections-of-hepatobiliary-system",
+   "name": "Parasitic Infections of Hepatobiliary System",
+   "description": ""
+  },
+  {
+   "slug": "pertussis",
+   "name": "Pertussis",
+   "description": ""
+  },
+  {
+   "slug": "pneumonia-patho-and-micro",
+   "name": "Pneumonia (Patho and Micro)",
+   "description": ""
+  },
+  {
+   "slug": "raas-and-other-vasoactive-peptides",
+   "name": "RAAS and other Vasoactive Peptides",
+   "description": ""
+  },
+  {
+   "slug": "rbc-disorders",
+   "name": "RBC Disorders",
+   "description": ""
+  },
+  {
+   "slug": "renal-pathology",
+   "name": "Renal Pathology",
+   "description": ""
+  },
+  {
+   "slug": "respiratory-system-pharmacology",
+   "name": "Respiratory System Pharmacology",
+   "description": ""
+  },
+  {
+   "slug": "rs-pathology",
+   "name": "RS Pathology",
+   "description": ""
+  },
+  {
+   "slug": "rs-pharmacology",
+   "name": "RS Pharmacology",
+   "description": ""
+  },
+  {
+   "slug": "sedatives-and-hypnotics",
+   "name": "Sedatives and Hypnotics",
+   "description": ""
+  },
+  {
+   "slug": "stomach-pathology",
+   "name": "Stomach Pathology",
+   "description": ""
+  },
+  {
+   "slug": "viral-encephalitis-and-encephalopathy",
+   "name": "Viral Encephalitis and Encephalopathy",
+   "description": ""
+  },
+  {
+   "slug": "viral-gastroenteritis",
+   "name": "Viral Gastroenteritis",
+   "description": ""
+  },
+  {
+   "slug": "viral-hepatitis",
+   "name": "Viral Hepatitis",
+   "description": ""
+  },
+  {
+   "slug": "viral-meningitis-and-myelitis",
+   "name": "Viral Meningitis and Myelitis",
+   "description": ""
+  }
+ ],
+ "crosswords": [
+  {
+   "id": "cw-0001",
+   "title": "Intestinal Helminthic Infections",
+   "topics": [
+    "intestinal-helminthic-infections"
+   ],
+   "size": 15
+  },
+  {
+   "id": "cw-0003",
+   "title": "Hematinics",
+   "topics": [
+    "hematinics"
+   ],
+   "size": 15
+  },
+  {
+   "id": "cw-0004",
+   "title": "Haematology",
+   "topics": [
+    "haematology"
+   ],
+   "size": 15
+  },
+  {
+   "id": "cw-0005",
+   "title": "Bacterial Pharyngitis",
+   "topics": [
+    "bacterial-pharyngitis"
+   ],
+   "size": 15
+  },
+  {
+   "id": "cw-0006",
+   "title": "Respiratory System Pharmacology",
+   "topics": [
+    "respiratory-system-pharmacology"
+   ],
+   "size": 15
+  },
+  {
+   "id": "cw-0007",
+   "title": "Pneumonia (Patho and Micro)",
+   "topics": [
+    "pneumonia-patho-and-micro"
+   ],
+   "size": 15
+  },
+  {
+   "id": "cw-0008",
+   "title": "Bloodstream and Cardiovascular System Infections",
+   "topics": [
+    "bloodstream-and-cardiovascular-system-infections"
+   ],
+   "size": 15
+  },
+  {
+   "id": "cw-0009",
+   "title": "GIT Pharmacology",
+   "topics": [
+    "git-pharmacology"
+   ],
+   "size": 15
+  },
+  {
+   "id": "cw-0010",
+   "title": "Microbiology of Tuberculosis",
+   "topics": [
+    "microbiology-of-tuberculosis"
+   ],
+   "size": 15
+  },
+  {
+   "id": "cw-0011",
+   "title": "Disorders of Leucocytes and Lymphoreticular Tissues",
+   "topics": [
+    "disorders-of-leucocytes-and-lymphoreticular-tissues"
+   ],
+   "size": 15
+  },
+  {
+   "id": "cw-0012",
+   "title": "Insulin and Oral Antidiabetic Drugs",
+   "topics": [
+    "insulin-and-oral-antidiabetic-drugs"
+   ],
+   "size": 15
+  },
+  {
+   "id": "cw-0013",
+   "title": "Opioid Agonists and Antagonists",
+   "topics": [
+    "opioid-agonists-and-antagonists"
+   ],
+   "size": 15
+  },
+  {
+   "id": "cw-0014",
+   "title": "RS Pathology",
+   "topics": [
+    "rs-pathology"
+   ],
+   "size": 15
+  },
+  {
+   "id": "cw-0015",
+   "title": "Drugs used in Peptic Ulcer and GERD",
+   "topics": [
+    "drugs-used-in-peptic-ulcer-and-gerd"
+   ],
+   "size": 15
+  },
+  {
+   "id": "cw-0016",
+   "title": "Emetics, Antiemetics and Prokinetic Agents",
+   "topics": [
+    "emetics-antiemetics-and-prokinetic-agents"
+   ],
+   "size": 15
+  },
+  {
+   "id": "cw-0017",
+   "title": "Drugs for Constipation, Diarrhea, IBS, Inflammatory Bowel Disorders, Biliary and Pancreatic Diseases",
+   "topics": [
+    "drugs-for-constipation-diarrhea-ibs-inflammatory-bowel-disorders-biliary-and-pancreatic-diseases"
+   ],
+   "size": 15
+  },
+  {
+   "id": "cw-0018",
+   "title": "Viral Meningitis and Myelitis",
+   "topics": [
+    "viral-meningitis-and-myelitis"
+   ],
+   "size": 15
+  },
+  {
+   "id": "cw-0019",
+   "title": "Liver Failure",
+   "topics": [
+    "liver-failure"
+   ],
+   "size": 15
+  },
+  {
+   "id": "cw-0020",
+   "title": "Viral Hepatitis",
+   "topics": [
+    "viral-hepatitis"
+   ],
+   "size": 15
+  },
+  {
+   "id": "cw-0021",
+   "title": "GIT Pharmacology",
+   "topics": [
+    "git-pharmacology"
+   ],
+   "size": 15
+  },
+  {
+   "id": "cw-0022",
+   "title": "Viral Encephalitis and Encephalopathy",
+   "topics": [
+    "viral-encephalitis-and-encephalopathy"
+   ],
+   "size": 15
+  },
+  {
+   "id": "cw-0023",
+   "title": "RS Pharmacology",
+   "topics": [
+    "rs-pharmacology"
+   ],
+   "size": 15
+  },
+  {
+   "id": "cw-0024",
+   "title": "Liver Pathology",
+   "topics": [
+    "liver-pathology"
+   ],
+   "size": 15
+  },
+  {
+   "id": "cw-0025",
+   "title": "Antiepileptics",
+   "topics": [
+    "antiepileptics"
+   ],
+   "size": 15
+  },
+  {
+   "id": "cw-0026",
+   "title": "Stomach Pathology",
+   "topics": [
+    "stomach-pathology"
+   ],
+   "size": 15
+  },
+  {
+   "id": "cw-0027",
+   "title": "Parasitic and Fungal Infections of CNS",
+   "topics": [
+    "parasitic-and-fungal-infections-of-cns"
+   ],
+   "size": 15
+  },
+  {
+   "id": "cw-0028",
+   "title": "Corticosteroids",
+   "topics": [
+    "corticosteroids"
+   ],
+   "size": 15
+  },
+  {
+   "id": "cw-0029",
+   "title": "Viral Gastroenteritis",
+   "topics": [
+    "viral-gastroenteritis"
+   ],
+   "size": 15
+  },
+  {
+   "id": "cw-0030",
+   "title": "Antiparkinsonian Drugs",
+   "topics": [
+    "antiparkinsonian-drugs"
+   ],
+   "size": 15
+  },
+  {
+   "id": "cw-0031",
+   "title": "Lung Pathology",
+   "topics": [
+    "lung-pathology"
+   ],
+   "size": 15
+  },
+  {
+   "id": "cw-0032",
+   "title": "Drugs used in Psychiatric Disorders",
+   "topics": [
+    "drugs-used-in-psychiatric-disorders"
+   ],
+   "size": 15
+  },
+  {
+   "id": "cw-0033",
+   "title": "Renal Pathology",
+   "topics": [
+    "renal-pathology"
+   ],
+   "size": 15
+  },
+  {
+   "id": "cw-0034",
+   "title": "Pertussis",
+   "topics": [
+    "pertussis"
+   ],
+   "size": 15
+  },
+  {
+   "id": "cw-0035",
+   "title": "Bacterial Meningitis",
+   "topics": [
+    "bacterial-meningitis"
+   ],
+   "size": 15
+  },
+  {
+   "id": "cw-0036",
+   "title": "Drugs Modulating Autacoids",
+   "topics": [
+    "drugs-modulating-autacoids"
+   ],
+   "size": 15
+  },
+  {
+   "id": "cw-0037",
+   "title": "Hypolipidemic Drugs",
+   "topics": [
+    "hypolipidemic-drugs"
+   ],
+   "size": 15
+  },
+  {
+   "id": "cw-0038",
+   "title": "NSAIDs",
+   "topics": [
+    "nsaids"
+   ],
+   "size": 15
+  },
+  {
+   "id": "cw-0039",
+   "title": "Sedatives and Hypnotics",
+   "topics": [
+    "sedatives-and-hypnotics"
+   ],
+   "size": 15
+  },
+  {
+   "id": "cw-0040",
+   "title": "CVS Pathology",
+   "topics": [
+    "cvs-pathology"
+   ],
+   "size": 15
+  },
+  {
+   "id": "cw-0041",
+   "title": "Myxovirus Infections of Respiratory Tract",
+   "topics": [
+    "myxovirus-infections-of-respiratory-tract"
+   ],
+   "size": 15
+  },
+  {
+   "id": "cw-0042",
+   "title": "Adrenergic Agonists and Antagonists",
+   "topics": [
+    "adrenergic-agonists-and-antagonists"
+   ],
+   "size": 15
+  },
+  {
+   "id": "cw-0043",
+   "title": "General Bacterio",
+   "topics": [
+    "general-bacterio"
+   ],
+   "size": 15
+  },
+  {
+   "id": "cw-0044",
+   "title": "RBC Disorders",
+   "topics": [
+    "rbc-disorders"
+   ],
+   "size": 15
+  },
+  {
+   "id": "cw-0045",
+   "title": "RAAS and other Vasoactive Peptides",
+   "topics": [
+    "raas-and-other-vasoactive-peptides"
+   ],
+   "size": 15
+  },
+  {
+   "id": "cw-0046",
+   "title": "Calcium Channel Blockers",
+   "topics": [
+    "calcium-channel-blockers"
+   ],
+   "size": 15
+  },
+  {
+   "id": "cw-0047",
+   "title": "Innate and Acquired Immunity",
+   "topics": [
+    "innate-and-acquired-immunity"
+   ],
+   "size": 15
+  },
+  {
+   "id": "cw-0048",
+   "title": "Parasitic Infections of Hepatobiliary System",
+   "topics": [
+    "parasitic-infections-of-hepatobiliary-system"
+   ],
+   "size": 15
+  },
+  {
+   "id": "cw-0049",
+   "title": "Antihypertensive Drugs",
+   "topics": [
+    "antihypertensive-drugs"
+   ],
+   "size": 15
+  },
+  {
+   "id": "cw-0050",
+   "title": "Antigens",
+   "topics": [
+    "antigens"
+   ],
+   "size": 15
+  }
+ ]
+}

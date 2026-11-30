@@ -1,0 +1,299 @@
+{
+ "schema_version": 1,
+ "topics": [
+  {
+   "slug": "intestinal-helminthic-infections",
+   "name": "Intestinal Helminthic Infections",
+   "description": "",
+   "visibility": "public"
+  },
+  {
+   "slug": "cardiovascular-pathology",
+   "name": "Cardiovascular Pathology",
+   "description": "",
+   "visibility": "public"
+  },
+  {
+   "slug": "hematinics",
+   "name": "Hematinics",
+   "description": "",
+   "visibility": "public"
+  },
+  {
+   "slug": "haematology",
+   "name": "Haematology",
+   "description": "",
+   "visibility": "public"
+  },
+  {
+   "slug": "bacterial-pharyngitis",
+   "name": "Bacterial Pharyngitis",
+   "description": "",
+   "visibility": "public"
+  },
+  {
+   "slug": "respiratory-system-pharmacology",
+   "name": "Respiratory System Pharmacology",
+   "description": "",
+   "visibility": "public"
+  },
+  {
+   "slug": "pneumonia-patho-and-micro",
+   "name": "Pneumonia (Patho and Micro)",
+   "description": "",
+   "visibility": "public"
+  },
+  {
+   "slug": "bloodstream-and-cardiovascular-system-infections",
+   "name": "Bloodstream and Cardiovascular System Infections",
+   "description": "",
+   "visibility": "public"
+  },
+  {
+   "slug": "git-pharmacology",
+   "name": "GIT Pharmacology",
+   "description": "",
+   "visibility": "public"
+  },
+  {
+   "slug": "microbiology-of-tuberculosis",
+   "name": "Microbiology of Tuberculosis",
+   "description": "",
+   "visibility": "public"
+  },
+  {
+   "slug": "disorders-of-leucocytes-and-lymphoreticular-tissues",
+   "name": "Disorders of Leucocytes and Lymphoreticular Tissues",
+   "description": "",
+   "visibility": "public"
+  },
+  {
+   "slug": "insulin-and-oral-antidiabetic-drugs",
+   "name": "Insulin and Oral Antidiabetic Drugs",
+   "description": "",
+   "visibility": "public"
+  },
+  {
+   "slug": "opioid-agonists-and-antagonists",
+   "name": "Opioid Agonists and Antagonists",
+   "description": "",
+   "visibility": "public"
+  },
+  {
+   "slug": "rs-pathology",
+   "name": "RS Pathology",
+   "description": "",
+   "visibility": "public"
+  },
+  {
+   "slug": "drugs-used-in-peptic-ulcer-and-gerd",
+   "name": "Drugs used in Peptic Ulcer and GERD",
+   "description": "",
+   "visibility": "public"
+  },
+  {
+   "slug": "emetics-antiemetics-and-prokinetic-agents",
+   "name": "Emetics, Antiemetics and Prokinetic Agents",
+   "description": "",
+   "visibility": "public"
+  },
+  {
+   "slug": "drugs-for-constipation-diarrhea-ibs-inflammatory-bowel-disorders-biliary-and-pancreatic-diseases",
+   "name": "Drugs for Constipation, Diarrhea, IBS, Inflammatory Bowel Disorders, Biliary and Pancreatic Diseases",
+   "description": "",
+   "visibility": "public"
+  },
+  {
+   "slug": "viral-meningitis-and-myelitis",
+   "name": "Viral Meningitis and Myelitis",
+   "description": "",
+   "visibility": "public"
+  },
+  {
+   "slug": "liver-failure",
+   "name": "Liver Failure",
+   "description": "",
+   "visibility": "public"
+  },
+  {
+   "slug": "viral-hepatitis",
+   "name": "Viral Hepatitis",
+   "description": "",
+   "visibility": "public"
+  },
+  {
+   "slug": "viral-encephalitis-and-encephalopathy",
+   "name": "Viral Encephalitis and Encephalopathy",
+   "description": "",
+   "visibility": "public"
+  },
+  {
+   "slug": "rs-pharmacology",
+   "name": "RS Pharmacology",
+   "description": "",
+   "visibility": "public"
+  },
+  {
+   "slug": "liver-pathology",
+   "name": "Liver Pathology",
+   "description": "",
+   "visibility": "public"
+  },
+  {
+   "slug": "antiepileptics",
+   "name": "Antiepileptics",
+   "description": "",
+   "visibility": "public"
+  },
+  {
+   "slug": "stomach-pathology",
+   "name": "Stomach Pathology",
+   "description": "",
+   "visibility": "public"
+  },
+  {
+   "slug": "parasitic-and-fungal-infections-of-cns",
+   "name": "Parasitic and Fungal Infections of CNS",
+   "description": "",
+   "visibility": "public"
+  },
+  {
+   "slug": "corticosteroids",
+   "name": "Corticosteroids",
+   "description": "",
+   "visibility": "public"
+  },
+  {
+   "slug": "viral-gastroenteritis",
+   "name": "Viral Gastroenteritis",
+   "description": "",
+   "visibility": "public"
+  },
+  {
+   "slug": "antiparkinsonian-drugs",
+   "name": "Antiparkinsonian Drugs",
+   "description": "",
+   "visibility": "public"
+  },
+  {
+   "slug": "lung-pathology",
+   "name": "Lung Pathology",
+   "description": "",
+   "visibility": "public"
+  },
+  {
+   "slug": "drugs-used-in-psychiatric-disorders",
+   "name": "Drugs used in Psychiatric Disorders",
+   "description": "",
+   "visibility": "public"
+  },
+  {
+   "slug": "renal-pathology",
+   "name": "Renal Pathology",
+   "description": "",
+   "visibility": "public"
+  },
+  {
+   "slug": "pertussis",
+   "name": "Pertussis",
+   "description": "",
+   "visibility": "public"
+  },
+  {
+   "slug": "bacterial-meningitis",
+   "name": "Bacterial Meningitis",
+   "description": "",
+   "visibility": "public"
+  },
+  {
+   "slug": "drugs-modulating-autacoids",
+   "name": "Drugs Modulating Autacoids",
+   "description": "",
+   "visibility": "public"
+  },
+  {
+   "slug": "hypolipidemic-drugs",
+   "name": "Hypolipidemic Drugs",
+   "description": "",
+   "visibility": "public"
+  },
+  {
+   "slug": "nsaids",
+   "name": "NSAIDs",
+   "description": "",
+   "visibility": "public"
+  },
+  {
+   "slug": "sedatives-and-hypnotics",
+   "name": "Sedatives and Hypnotics",
+   "description": "",
+   "visibility": "public"
+  },
+  {
+   "slug": "cvs-pathology",
+   "name": "CVS Pathology",
+   "description": "",
+   "visibility": "public"
+  },
+  {
+   "slug": "myxovirus-infections-of-respiratory-tract",
+   "name": "Myxovirus Infections of Respiratory Tract",
+   "description": "",
+   "visibility": "public"
+  },
+  {
+   "slug": "adrenergic-agonists-and-antagonists",
+   "name": "Adrenergic Agonists and Antagonists",
+   "description": "",
+   "visibility": "public"
+  },
+  {
+   "slug": "general-bacterio",
+   "name": "General Bacterio",
+   "description": "",
+   "visibility": "public"
+  },
+  {
+   "slug": "rbc-disorders",
+   "name": "RBC Disorders",
+   "description": "",
+   "visibility": "public"
+  },
+  {
+   "slug": "raas-and-other-vasoactive-peptides",
+   "name": "RAAS and other Vasoactive Peptides",
+   "description": "",
+   "visibility": "public"
+  },
+  {
+   "slug": "calcium-channel-blockers",
+   "name": "Calcium Channel Blockers",
+   "description": "",
+   "visibility": "public"
+  },
+  {
+   "slug": "innate-and-acquired-immunity",
+   "name": "Innate and Acquired Immunity",
+   "description": "",
+   "visibility": "public"
+  },
+  {
+   "slug": "parasitic-infections-of-hepatobiliary-system",
+   "name": "Parasitic Infections of Hepatobiliary System",
+   "description": "",
+   "visibility": "public"
+  },
+  {
+   "slug": "antihypertensive-drugs",
+   "name": "Antihypertensive Drugs",
+   "description": "",
+   "visibility": "public"
+  },
+  {
+   "slug": "antigens",
+   "name": "Antigens",
+   "description": "",
+   "visibility": "public"
+  }
+ ]
+}

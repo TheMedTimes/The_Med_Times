@@ -1,4 +1,4 @@
-const CACHE_NAME = 'themedtimes-v25';
+const CACHE_NAME = 'themedtimes-v26';
 
 // App shell — always cached locally
 const ASSETS = [
@@ -47,8 +47,8 @@ self.addEventListener('message', event => {
 self.addEventListener('fetch', event => {
   const url = new URL(event.request.url);
 
-  // Puzzle JSON — always fetch fresh, fall back to cache if offline
-  if (url.pathname.includes('/puzzles/')) {
+  // Crossword content (and the legacy puzzles/ folder) — always fetch fresh, fall back to cache if offline
+  if (url.pathname.includes('/content/') || url.pathname.includes('/puzzles/')) {
     event.respondWith(
       fetch(event.request, { cache: 'no-store' })
         .catch(() => caches.match(event.request))
@@ -56,8 +56,12 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // CDN scripts (external origin) — cache first so they load instantly
+  // Other origins. Only static library/font files are cached. Everything else (notably the Supabase
+  // API: leaderboard, sign-in, daily selection) must always go to the network, never to a cache.
   if (url.origin !== self.location.origin) {
+    const cacheable = event.request.method === 'GET' &&
+      ['cdn.jsdelivr.net', 'unpkg.com', 'fonts.googleapis.com', 'fonts.gstatic.com'].includes(url.hostname);
+    if (!cacheable) return;   // let the browser handle it normally
     event.respondWith(
       caches.match(event.request).then(cached => {
         if (cached) return cached;

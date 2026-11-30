@@ -58,6 +58,22 @@
   .auth-content{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;width:100%;max-width:360px;}
   .logo-sub{display:block;font-family:var(--font-body);font-size:.32em;font-weight:700;letter-spacing:.32em;text-transform:uppercase;margin-top:.5em;color:var(--text-muted);}
   .logo .logo-sub{font-size:8px;letter-spacing:2.5px;margin-top:3px;}
+  /* ── Guest / sign-in (Phase 3) ── */
+  .auth-divider{display:flex;align-items:center;gap:10px;color:var(--text-muted);font-size:12px;margin:10px 0 14px;}
+  .auth-divider::before,.auth-divider::after{content:'';flex:1;height:1px;background:var(--border);}
+  .auth-links{display:flex;flex-direction:column;align-items:center;gap:2px;margin-top:10px;}
+  .auth-link{background:none;border:none;color:var(--accent);font-size:13px;font-weight:600;font-family:var(--font-body);cursor:pointer;padding:6px 8px;-webkit-appearance:none;}
+  .auth-info{font-size:13px;color:var(--correct);text-align:center;margin-top:6px;line-height:1.5;}
+  .auth-guest-btn{width:100%;padding:13px;background:none;border:1.5px solid var(--border);border-radius:12px;font-size:15px;font-weight:600;color:var(--text);cursor:pointer;font-family:var(--font-body);-webkit-appearance:none;margin-bottom:8px;}
+  .auth-guest-btn:active{background:var(--border);}
+  .start-pill{height:40px;padding:0 16px;background:var(--accent);color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:700;font-family:var(--font-body);cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,0.12);-webkit-appearance:none;}
+  .start-pill:active{transform:scale(0.97);}
+  .guest-note{display:flex;align-items:center;gap:10px;width:100%;margin-bottom:12px;padding:11px 14px;background:var(--surface);border:1px solid var(--border);border-radius:14px;font-size:13px;line-height:1.45;color:var(--text);text-align:left;}
+  .guest-note button{flex-shrink:0;padding:8px 14px;background:var(--accent);color:#fff;border:none;border-radius:10px;font-size:13px;font-weight:700;font-family:var(--font-body);cursor:pointer;-webkit-appearance:none;}
+  .success-guest-note{display:none;font-size:13px;color:var(--text);margin:4px 0 14px;padding:11px 14px;background:var(--highlight);border-radius:10px;line-height:1.5;}
+  .success-guest-note button{display:block;margin:8px auto 0;padding:8px 16px;background:var(--accent);color:#fff;border:none;border-radius:10px;font-size:13px;font-weight:700;font-family:var(--font-body);cursor:pointer;-webkit-appearance:none;}
+  .lb-guest-hint{text-align:center;font-size:13px;color:var(--text-muted);padding:12px 8px 4px;line-height:1.5;}
+  .lb-guest-hint a{color:var(--accent);font-weight:700;cursor:pointer;}
   .auth-logo{font-family:var(--font-display);font-size:clamp(36px,11vw,56px);font-weight:900;color:var(--accent);letter-spacing:-1px;line-height:1;text-align:center;margin-bottom:8px;}
   .auth-tagline{font-size:14px;color:var(--text-muted);text-align:center;margin-bottom:40px;line-height:1.5;}
   .auth-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:28px 24px;width:100%;box-shadow:0 4px 24px rgba(0,0,0,0.07);margin-bottom:16px;}
@@ -298,14 +314,26 @@
     <div class="auth-logo">TheMedTimes<span class="logo-sub">Crossword</span></div>
     <div class="auth-tagline">The daily crossword for MBBS students</div>
     <div class="auth-card">
-      <div class="auth-mode-title">Welcome</div>
-      <div class="auth-card-sub">Sign in with Google to compete on today's leaderboard.</div>
-      <button class="google-btn" onclick="signInWithGoogle()">
-        <svg class="google-icon" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
-        Continue with Google
-      </button>
+      <div class="auth-mode-title" id="auth-title">Sign in</div>
+      <div class="auth-card-sub" id="auth-sub">Sign in to put your time on today's leaderboard.</div>
+      <div id="auth-social">
+        <button class="google-btn" onclick="signInWithGoogle()">
+          <svg class="google-icon" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+          Continue with Google
+        </button>
+        <div class="auth-divider"><span>or use email</span></div>
+      </div>
+      <input class="auth-input" type="email" id="auth-email" placeholder="Email address" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" />
+      <input class="auth-input" type="password" id="auth-password" placeholder="Password" autocomplete="current-password" onkeydown="if(event.key==='Enter')submitEmailAuth()" />
+      <button class="auth-submit" id="auth-submit-btn" onclick="submitEmailAuth()">Sign in</button>
+      <div class="auth-links">
+        <button class="auth-link" id="auth-toggle-btn" onclick="toggleAuthMode()">New here? Create an account</button>
+        <button class="auth-link" id="auth-forgot-btn" onclick="forgotPassword()">Forgot password?</button>
+      </div>
       <div class="auth-error" id="auth-error"></div>
+      <div class="auth-info" id="auth-info"></div>
     </div>
+    <button class="auth-guest-btn" id="auth-guest-btn" onclick="cancelAuth()">Continue as guest</button>
     <div class="auth-legal">By signing in you agree to our <a href="terms.html">Terms of Use</a> and <a href="privacy.html">Privacy Policy</a></div>
   </div>
 </div>
@@ -342,6 +370,7 @@
       <label class="consent-row"><input type="checkbox" id="lb-consent" checked><span>Show my name and college on the leaderboard</span></label>
       <button class="auth-submit" onclick="saveCollegePrompt()">Let's Play →</button>
       <div class="auth-error" id="college-error"></div>
+      <div class="auth-links"><button class="auth-link" onclick="signOut()">Not now — sign out and play as a guest</button></div>
     </div>
   </div>
 </div>
@@ -370,6 +399,7 @@
   <div class="start-topbar">
     <button class="start-icon-btn hidden" id="archive-btn" onclick="openArchiveModal()" title="Practice puzzles"><span class="ic" data-lucide="book-open" style="width:20px;height:20px;"></span></button>
     <div style="display:flex;gap:8px;">
+      <button class="start-pill" id="start-signin-btn" onclick="openAuth()" style="display:none;">Sign in</button>
       <button class="start-icon-btn" onclick="location.reload()" title="Refresh"><span class="ic" data-lucide="refresh-cw" style="width:20px;height:20px;"></span></button>
       <button class="start-icon-btn" onclick="openSettingsModal()" title="Settings"><span class="ic" data-lucide="settings" style="width:20px;height:20px;"></span></button>
     </div>
@@ -381,9 +411,10 @@
     <div class="start-card">
       <div class="start-card-row"><div class="start-card-icon"><span class="ic" data-lucide="calendar" style="width:20px;height:20px;"></span></div><div><div class="start-card-label">Today's Date</div><div class="start-card-value" id="start-date">—</div></div></div>
       <div class="start-card-row"><div class="start-card-icon"><span class="ic" data-lucide="microscope" style="width:20px;height:20px;"></span></div><div><div class="start-card-label" id="start-topic-label">Today's Topic</div><div class="start-card-value" id="start-topic">—</div></div></div>
-      <div class="start-card-row"><div class="start-card-icon"><span class="ic" data-lucide="user" style="width:20px;height:20px;"></span></div><div><div class="start-card-label">Signed in as</div><div class="start-card-value" id="start-username">—</div></div></div>
+      <div class="start-card-row"><div class="start-card-icon"><span class="ic" data-lucide="user" style="width:20px;height:20px;"></span></div><div><div class="start-card-label" id="start-user-label">Signed in as</div><div class="start-card-value" id="start-username">—</div></div></div>
     </div>
-    <div class="completed-banner" id="completed-banner" style="display:none;"><span class="ic" data-lucide="circle-check" style="width:16px;height:16px;color:var(--correct)"></span>You've completed today's puzzle!</div>
+    <div class="guest-note" id="guest-note" style="display:none;"><span style="flex:1;"><strong>Playing as a guest.</strong> Sign in before you play to get your time on today's leaderboard.</span><button onclick="openAuth()">Sign in</button></div>
+    <div class="completed-banner" id="completed-banner" style="display:none;"><span class="ic" data-lucide="circle-check" style="width:16px;height:16px;color:var(--correct)"></span><span id="completed-banner-text">You've completed today's puzzle!</span></div>
     <button class="play-btn" id="play-btn" onclick="startGame()"><span class="ic" data-lucide="play" style="width:18px;height:18px;"></span>Play Today's Puzzle</button>
     <button class="leaderboard-btn" onclick="openLeaderboard()"><span class="ic" data-lucide="trophy" style="width:18px;height:18px;color:var(--accent);"></span>Today's Leaderboard</button>
     <div class="start-rules">Tap a cell · Tap again to flip direction<br>Use arrows to move between clues<br>Reveal penalty: +10s per reveal</div>
@@ -400,9 +431,10 @@
   </div>
   <div class="no-puzzle-inner">
     <div class="no-puzzle-icon"><span class="ic" data-lucide="stethoscope" style="width:64px;height:64px;"></span></div>
-    <div class="no-puzzle-title">Come Back Tomorrow</div>
-    <div class="no-puzzle-sub">Today's puzzle hasn't dropped yet.<br>Here's how long until the next one:</div>
-    <div class="countdown-card"><div class="countdown-label">Next puzzle in</div><div class="countdown-digits"><div class="countdown-unit"><div class="countdown-num" id="cd-hours">00</div><div class="countdown-unit-label">Hours</div></div><div class="countdown-sep">:</div><div class="countdown-unit"><div class="countdown-num" id="cd-mins">00</div><div class="countdown-unit-label">Mins</div></div><div class="countdown-sep">:</div><div class="countdown-unit"><div class="countdown-num" id="cd-secs">00</div><div class="countdown-unit-label">Secs</div></div></div></div>
+    <div class="no-puzzle-title" id="no-puzzle-title">Come Back Tomorrow</div>
+    <div class="no-puzzle-sub" id="no-puzzle-sub">Today's puzzle isn't available right now.</div>
+    <button class="auth-submit" style="max-width:240px;margin:0 0 16px;" onclick="loadPuzzle()">Try again</button>
+    <div class="countdown-card" style="display:none;"><div class="countdown-label">Next puzzle in</div><div class="countdown-digits"><div class="countdown-unit"><div class="countdown-num" id="cd-hours">00</div><div class="countdown-unit-label">Hours</div></div><div class="countdown-sep">:</div><div class="countdown-unit"><div class="countdown-num" id="cd-mins">00</div><div class="countdown-unit-label">Mins</div></div><div class="countdown-sep">:</div><div class="countdown-unit"><div class="countdown-num" id="cd-secs">00</div><div class="countdown-unit-label">Secs</div></div></div></div>
     <div class="no-puzzle-date-pill" id="no-puzzle-date">—</div>
     <div id="no-puzzle-topic-wrap" style="display:none;margin-top:14px;width:100%;"><div id="no-puzzle-next-topic" style="font-size:13px;color:var(--accent);font-weight:600;padding:10px 16px;background:var(--accent-light);border-radius:12px;border:1px solid var(--accent);text-align:center;line-height:1.5;"></div></div>
   </div>
@@ -443,8 +475,8 @@
   <div class="modal">
     <div class="modal-handle"></div>
     <div class="modal-title"><span class="ic" data-lucide="book-open" style="width:20px;height:20px;color:var(--accent)"></span>Practice Puzzles</div>
-    <div class="archive-option" onclick="startArchiveGame('yesterday')"><div class="archive-option-icon"><span class="ic" data-lucide="calendar" style="width:22px;height:22px;"></span></div><div><div class="archive-option-title">Yesterday's Crossword</div><div class="archive-option-sub" id="archive-yesterday-sub">Practice with yesterday's puzzle</div></div></div>
-    <div class="archive-option" id="random-archive-option" onclick="startArchiveGame('random')"><div class="archive-option-icon"><span class="ic" data-lucide="shuffle" style="width:22px;height:22px;"></span></div><div><div class="archive-option-title">Random Crossword</div><div class="archive-option-sub">A random puzzle from the archive</div></div></div>
+    <div class="archive-option" id="archive-yesterday-opt" onclick="startArchiveGame('yesterday')"><div class="archive-option-icon"><span class="ic" data-lucide="calendar" style="width:22px;height:22px;"></span></div><div><div class="archive-option-title">Yesterday's Crossword</div><div class="archive-option-sub" id="archive-yesterday-sub">Yesterday's daily puzzle, just for practice</div></div></div>
+    <div class="archive-option" id="random-archive-option" onclick="startArchiveGame('random')"><div class="archive-option-icon"><span class="ic" data-lucide="shuffle" style="width:22px;height:22px;"></span></div><div><div class="archive-option-title">Random Crossword</div><div class="archive-option-sub">A random puzzle from the library</div></div></div>
     <button class="modal-close" style="margin-top:6px;" onclick="closeArchiveModal()">Cancel</button>
   </div>
 </div>
@@ -455,12 +487,18 @@
     <div class="modal-title"><span class="ic" data-lucide="settings" style="width:20px;height:20px;color:var(--accent)"></span>Settings</div>
     <div class="settings-section-title">Gameplay</div>
     <div class="settings-row"><div class="settings-row-left"><div class="settings-row-label">Live Check</div><div class="settings-row-sub">Instantly marks correct / wrong letters</div></div><label class="toggle"><input type="checkbox" id="instant-check-toggle" onchange="toggleInstantCheck(this.checked)" checked><span class="slider"></span></label></div>
+    <div id="settings-guest-section" style="display:none;">
+      <div class="settings-section-title">Account</div>
+      <div class="settings-row" style="border-bottom:none;"><div class="settings-row-left"><div class="settings-row-label">Playing as a guest</div><div class="settings-row-sub">Sign in to put your daily time on the leaderboard</div></div><button class="settings-edit-btn" onclick="closeSettingsModal();openAuth()">Sign in</button></div>
+    </div>
+    <div id="settings-account-section">
     <div class="settings-section-title">Account</div>
     <div class="settings-row"><div class="settings-row-left"><div class="settings-row-label">Name</div><div class="settings-row-value" id="settings-name-val">—</div></div><button class="settings-edit-btn" onclick="openEditName()">Change</button></div>
     <div class="settings-row"><div class="settings-row-left"><div class="settings-row-label">Year</div><div class="settings-row-value" id="settings-year-val">—</div></div><button class="settings-edit-btn" onclick="openEditYear()">Change</button></div>
     <div class="settings-row" style="border-bottom:none;"><div class="settings-row-left"><div class="settings-row-label">College</div><div class="settings-row-value" id="settings-college-val">—</div></div><button class="settings-edit-btn" onclick="openEditCollege()">Change</button></div>
     <button class="settings-signout" onclick="confirmSignOut()"><span class="ic" data-lucide="log-out" style="width:16px;height:16px;"></span>Sign out</button>
     <button class="settings-delete" onclick="confirmDeleteAccount()"><span class="ic" data-lucide="trash-2" style="width:16px;height:16px;"></span>Delete my account</button>
+    </div>
     <div class="settings-legal"><a href="about.html">About</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="contact.html">Contact</a></div>
     <button class="modal-close" style="margin-top:12px;" onclick="closeSettingsModal()">Done</button>
   </div>
@@ -533,6 +571,7 @@
     <div class="success-time" id="final-time">—</div>
     <div class="success-rank" id="final-rank"></div>
     <div class="success-penalty" id="final-penalty"></div>
+    <div class="success-guest-note" id="guest-success-note"><strong>This result wasn't recorded.</strong> You're playing as a guest, so it isn't on the leaderboard. Sign in before your next daily puzzle to appear there.<button onclick="document.getElementById('success-overlay').classList.remove('open');openAuth()">Sign in</button></div>
     <div class="success-meta" id="success-date"></div>
     <div class="success-archive-note" id="archive-success-note">Practice mode — no timer or leaderboard for this puzzle.</div>
     <div class="success-next-topic" id="success-next-topic" style="display:none;"><span class="ic" data-lucide="calendar" style="width:13px;height:13px;display:inline-flex;vertical-align:middle;margin-right:4px;"></span>Tomorrow's topic: <strong id="next-topic-val"></strong></div>
@@ -550,7 +589,9 @@ const SUPABASE_ANON='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZS
 const sb=(window.supabase&&window.supabase.createClient)?window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON):null;
 
 let PUZZLE=null,currentUser=null,userProfile=null;
-let YESTERDAY_PUZZLE=null,PUZZLE_INDEX=[];
+let DAILY=null;                       // today's server-chosen selection: {date,id,cycle,nextRollover}
+let YESTERDAY_ENTRY=null,PRACTICE_INDEX=[];
+let guestOnlyResult=false,lastNoPuzzleReason='error';
 let userGrid=[],selectedRow=-1,selectedCol=-1;
 let direction='across';
 let timerInterval=null,seconds=0,started=false,timerStopped=false;
@@ -587,17 +628,21 @@ const _bootTimer=setTimeout(()=>{
 },10000);
 function hideLoading(){clearTimeout(_bootTimer);document.getElementById('loading').style.display='none';}
 
-function getTodayString(){const d=new Date();return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
-function getYesterdayString(){const d=new Date();d.setDate(d.getDate()-1);return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
-function getMidnightCountdown(){const now=new Date(),midnight=new Date();midnight.setHours(24,0,0,0);return Math.floor((midnight-now)/1000);}
+// ── DATES ──
+// "Today" always comes from the server (DAILY.date) so every device agrees on the same day.
+function fmtDateLong(ds){return new Date(ds+'T00:00:00').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});}
+function ymdMinusOne(ds){const d=new Date(ds+'T00:00:00');d.setDate(d.getDate()-1);return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
+function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
 function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');}
 function formatTime(s){return`${Math.floor(s/60)}:${(s%60).toString().padStart(2,'0')}`;}
 function initIcons(){if(window.lucide)lucide.createIcons();}
 
 // ── BOOT ──
-// Checks all known Supabase v2 localStorage key formats for a valid cached session.
-// This is the key fix for iOS PWA "swipe away and reopen" — the session is always
-// in localStorage, we just need to find it before hitting the network.
+// Guests can play straight away; signing in is optional and only needed for the leaderboard.
+const _recoveryFlow=/[#&?]type=recovery/.test(location.hash+location.search);
+let bootCompleted=false,recoveryMode=_recoveryFlow,authMode='signin',rolloverTimer=null;
+
+// Checks Supabase v2 localStorage key formats for a valid cached session (helps iOS PWA reopen).
 function getCachedSession(){
   try{
     // Supabase v2 uses this key format
@@ -644,71 +689,85 @@ async function boot(){
       reg.update().catch(()=>{});
     }
   }
-  if(!sb){hideLoading();buildAuthBg();showScreen('auth-screen');setAuthError('Connection issue. Please refresh.');return;}
-
-  // FIX: If we detect a valid cached session in localStorage, keep the loading
-  // screen up (no flash of auth screen) while we restore the session.
-  // If no cached session found, show the auth screen immediately.
-  const hasCachedSession=getCachedSession();
-  if(!hasCachedSession){
-    hideLoading();buildAuthBg();showScreen('auth-screen');
-  }
-  // If hasCachedSession is true, loading screen stays up until session restores.
-
-  try{
-    sb.auth.startAutoRefresh();
-    sb.auth.onAuthStateChange(async(event,session)=>{
-      if(event==='SIGNED_IN'&&session&&!currentUser){
+  buildAuthBg();
+  let status='ok';
+  if(sb){
+    try{
+      sb.auth.startAutoRefresh();
+      // Never await Supabase calls inside this callback (can deadlock supabase-js) — defer instead.
+      sb.auth.onAuthStateChange((event,session)=>{setTimeout(()=>handleAuthEvent(event,session),0);});
+      const oauthReturn=/access_token|[?&]code=|type=recovery/.test(location.hash+location.search);
+      const waitMs=(getCachedSession()||oauthReturn)?8000:2500;
+      let session=null;
+      try{
+        const result=await Promise.race([
+          sb.auth.getSession(),
+          new Promise((_,rej)=>setTimeout(()=>rej(new Error('session timeout')),waitMs))
+        ]);
+        session=result.data?.session||null;
+      }catch(e){if(e.message!=='session timeout')throw e;}
+      if(session){
         currentUser=session.user;
         if(window.Sentry)Sentry.setUser({id:currentUser.id});
-        const r=await loadUserProfile();
-        if(r==='coming-soon')return;
-        if(r!=='needs-college')await loadPuzzle();
+        status=await loadUserProfile();
       }
-      if(event==='SIGNED_OUT'){
-        currentUser=null;userProfile=null;
-        if(window.Sentry)Sentry.setUser(null);
-        hideLoading();buildAuthBg();showScreen('auth-screen');
-      }
-    });
-
-    // getSession() reads from localStorage when available — no network needed.
-    // On iOS PWA reopen this is essentially instant.
-    // We give a long timeout only as a last resort for genuinely slow connections.
-    const timeout=hasCachedSession?5000:12000;
-    let session=null;
-    try{
-      const result=await Promise.race([
-        sb.auth.getSession(),
-        new Promise((_,rej)=>setTimeout(()=>rej(new Error('session timeout')),timeout))
-      ]);
-      session=result.data?.session||null;
-    }catch(e){
-      if(e.message!=='session timeout')throw e;
+    }catch(err){
+      // Auth trouble must never stop anyone playing: carry on as a guest.
+      if(window.Sentry&&err.message!=='session timeout')Sentry.captureException(err);
+      console.error('Boot auth error:',err);
     }
+  }
+  bootCompleted=true;
+  if(recoveryMode&&!currentUser)recoveryMode=false;   // expired/invalid reset link
+  if(recoveryMode&&currentUser){openAuth('reset');return;}
+  if(status==='needs-profile'){showProfileSetup();return;}
+  await loadPuzzle();
+}
 
-    if(session){
-      currentUser=session.user;
-      if(window.Sentry)Sentry.setUser({id:currentUser.id});
-      const r=await loadUserProfile();
-      if(r==='coming-soon')return;
-      if(r!=='needs-college')await loadPuzzle();
-    }else{
-      // No session found — make sure auth screen is showing
-      if(hasCachedSession){
-        // Cached session existed but getSession() returned nothing
-        // (token expired or was revoked) — show auth screen now
-        hideLoading();buildAuthBg();showScreen('auth-screen');
-      }
-      // else auth screen is already showing from above
+async function handleAuthEvent(event,session){
+  try{
+    if(event==='PASSWORD_RECOVERY'){
+      recoveryMode=true;if(session)currentUser=session.user;
+      if(bootCompleted)openAuth('reset');
+      return;
     }
-  }catch(err){
-    const isRealConnErr=err&&err.message&&(err.message.includes('fetch')||err.message.includes('network')||err.message.includes('Failed to')||err.message.includes('supabase')||err.message.includes('NetworkError'));
-    if(window.Sentry&&err.message!=='session timeout')Sentry.captureException(err);
-    if(err.message!=='session timeout')console.error('Boot error:',err);
-    // Only show auth screen if it isn't already showing
-    if(hasCachedSession){hideLoading();buildAuthBg();showScreen('auth-screen');}
-    if(isRealConnErr)setAuthError('Could not connect. Check internet and refresh.');
+    if(event==='SIGNED_IN'&&session){
+      if(!bootCompleted)return;                                        // boot() handles the session it restored
+      if(currentUser&&currentUser.id===session.user.id)return;         // token refresh / tab refocus
+      await onSignedIn(session.user);
+    }
+    if(event==='SIGNED_OUT'){
+      currentUser=null;userProfile=null;recoveryMode=false;
+      if(window.Sentry)Sentry.setUser(null);
+      closeSettingsModal();
+      if(DAILY&&PUZZLE){puzzleAlreadyCompleted=readGuestMarker();guestOnlyResult=puzzleAlreadyCompleted;showStartScreen();}
+      else await loadPuzzle();
+    }
+  }catch(e){if(window.Sentry)Sentry.captureException(e);console.error('Auth event error:',e);}
+}
+
+async function onSignedIn(user){
+  currentUser=user;
+  if(window.Sentry)Sentry.setUser({id:user.id});
+  const status=await loadUserProfile();
+  if(recoveryMode){openAuth('reset');return;}
+  if(status==='needs-profile'){showProfileSetup();return;}
+  await afterAuthReady();
+}
+async function afterAuthReady(){
+  if(DAILY&&PUZZLE){puzzleAlreadyCompleted=await checkAlreadyCompleted();showStartScreen();}
+  else await loadPuzzle();
+}
+async function finishSignInFlow(){
+  const status=await loadUserProfile();
+  if(status==='needs-profile')showProfileSetup();else await afterAuthReady();
+}
+function showProfileSetup(){
+  hideLoading();buildAuthBg();showScreen('college-screen');initIcons();
+  const nameInput=document.getElementById('name-input');
+  if(nameInput&&!nameInput.value){
+    const suggested=userProfile?.username||currentUser?.user_metadata?.full_name||currentUser?.user_metadata?.name||'';
+    if(suggested)nameInput.value=suggested;
   }
 }
 
@@ -719,67 +778,144 @@ function buildAuthBg(){
   });
 }
 
+// ── AUTH: Google or email + password only (no passwordless login) ──
+const AUTH_COPY={
+  signin:{title:'Sign in',sub:"Sign in to put your time on today's leaderboard.",submit:'Sign in',toggle:'New here? Create an account'},
+  signup:{title:'Create account',sub:'Free, and only takes a minute.',submit:'Create account',toggle:'Already have an account? Sign in'},
+  reset:{title:'Set a new password',sub:'Choose a new password for your account.',submit:'Update password',toggle:''}
+};
+function openAuth(mode){
+  authMode=mode||'signin';renderAuthMode();setAuthError('');setAuthInfo('');
+  buildAuthBg();showScreen('auth-screen');initIcons();
+}
+function renderAuthMode(){
+  const c=AUTH_COPY[authMode],reset=authMode==='reset';
+  document.getElementById('auth-title').textContent=c.title;
+  document.getElementById('auth-sub').textContent=c.sub;
+  document.getElementById('auth-submit-btn').textContent=c.submit;
+  document.getElementById('auth-toggle-btn').textContent=c.toggle;
+  document.getElementById('auth-social').style.display=reset?'none':'';
+  document.getElementById('auth-email').style.display=reset?'none':'';
+  document.getElementById('auth-toggle-btn').style.display=reset?'none':'';
+  document.getElementById('auth-forgot-btn').style.display=authMode==='signin'?'':'none';
+  document.getElementById('auth-guest-btn').textContent=reset?'Skip for now':'Continue as guest';
+  const pw=document.getElementById('auth-password');
+  pw.placeholder=reset?'New password (8+ characters)':authMode==='signup'?'Password (8+ characters)':'Password';
+  pw.setAttribute('autocomplete',authMode==='signin'?'current-password':'new-password');
+  pw.value='';
+}
+function toggleAuthMode(){authMode=authMode==='signin'?'signup':'signin';renderAuthMode();setAuthError('');setAuthInfo('');}
+function cancelAuth(){
+  if(recoveryMode){recoveryMode=false;finishSignInFlow();return;}
+  if(DAILY&&PUZZLE)showStartScreen();else loadPuzzle();
+}
+function setAuthError(msg){document.getElementById('auth-error').textContent=msg||'';}
+function setAuthInfo(msg){document.getElementById('auth-info').textContent=msg||'';}
+function friendlyAuthError(e){
+  const m=(e&&e.message)||'';
+  if(/invalid login credentials/i.test(m))return'That email and password don\'t match. Try again, or tap "Forgot password?".';
+  if(/email not confirmed/i.test(m))return'Please confirm your email first \u2014 check your inbox for our link.';
+  if(/already registered|already exists/i.test(m))return'An account with this email already exists. Try signing in instead.';
+  if(/rate limit|too many/i.test(m))return'Too many attempts. Please wait a minute and try again.';
+  if(/network|fetch/i.test(m))return'Could not connect. Check your internet and try again.';
+  return m||'Something went wrong. Please try again.';
+}
 async function signInWithGoogle(){
   setAuthError('');
   if(!sb){setAuthError('Auth unavailable. Please refresh.');return;}
   const{error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:`${location.origin}${location.pathname}`}});
-  if(error){if(window.Sentry)Sentry.captureException(error);setAuthError(error.message);}
+  if(error){if(window.Sentry)Sentry.captureException(error);setAuthError(friendlyAuthError(error));}
 }
-function setAuthError(msg){document.getElementById('auth-error').textContent=msg;}
-
-function is2ndYear(year){return year==='2nd Year';}
-function showComingSoon(year){
-  hideLoading();buildAuthBg();
-  document.getElementById('coming-soon-year-label').textContent=year||'Your Year';
-  showScreen('coming-soon-screen');initIcons();
+async function submitEmailAuth(){
+  if(!sb){setAuthError('Auth unavailable. Please refresh.');return;}
+  setAuthError('');setAuthInfo('');
+  const email=document.getElementById('auth-email').value.trim();
+  const password=document.getElementById('auth-password').value;
+  if(authMode!=='reset'&&!/^\S+@\S+\.\S+$/.test(email)){setAuthError('Please enter a valid email address');return;}
+  if(!password){setAuthError('Please enter your password');return;}
+  if(authMode!=='signin'&&password.length<8){setAuthError('Password must be at least 8 characters');return;}
+  const btn=document.getElementById('auth-submit-btn');btn.disabled=true;
+  try{
+    if(authMode==='signin'){
+      const{error}=await sb.auth.signInWithPassword({email,password});
+      if(error)throw error;                       // success continues in handleAuthEvent(SIGNED_IN)
+    }else if(authMode==='signup'){
+      const{data,error}=await sb.auth.signUp({email,password,options:{emailRedirectTo:`${location.origin}${location.pathname}`}});
+      if(error)throw error;
+      if(!data.session){                          // email confirmation is switched on in Supabase
+        authMode='signin';renderAuthMode();
+        setAuthInfo(`Almost there! We've sent a confirmation link to ${email}. Open it to finish creating your account, then sign in.`);
+      }
+    }else if(authMode==='reset'){
+      const{error}=await sb.auth.updateUser({password});
+      if(error)throw error;
+      recoveryMode=false;
+      try{history.replaceState(null,'',location.pathname);}catch(e){}
+      await finishSignInFlow();
+    }
+  }catch(e){
+    if(window.Sentry&&!/invalid login|already|not confirmed/i.test(e.message||''))Sentry.captureException(e);
+    setAuthError(friendlyAuthError(e));
+  }finally{btn.disabled=false;}
+}
+async function forgotPassword(){
+  setAuthError('');setAuthInfo('');
+  const email=document.getElementById('auth-email').value.trim();
+  if(!/^\S+@\S+\.\S+$/.test(email)){setAuthError('Enter your email above first, then tap "Forgot password?"');return;}
+  const{error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:`${location.origin}${location.pathname}`});
+  if(error&&/rate limit|too many|network|fetch/i.test(error.message||'')){setAuthError(friendlyAuthError(error));return;}
+  // Same message whether or not the account exists, so this can't be used to discover who has an account.
+  setAuthInfo("If an account exists for that email, we've sent a link to reset your password.");
 }
 
 // ── PROFILE ──
 async function loadUserProfile(){
-  if(!currentUser)return;
+  if(!currentUser)return'ok';
   let{data}=await sb.from('profiles').select('*').eq('id',currentUser.id).single();
   if(!data){
-    const username=currentUser.user_metadata?.full_name||currentUser.user_metadata?.name||(currentUser.email?currentUser.email.split('@')[0]:'Player');
-    const ins=await sb.from('profiles').upsert({id:currentUser.id,username,college:'',year:'',show_on_leaderboard:true},{onConflict:'id'}).select('*').single();
+    // New account: create an empty profile. We deliberately do NOT pre-fill a public username from the
+    // email address; the person chooses their leaderboard name on the next screen.
+    const ins=await sb.from('profiles').upsert({id:currentUser.id,username:'',college:'',year:'',show_on_leaderboard:true},{onConflict:'id'}).select('*').single();
     if(!ins.error&&ins.data){data=ins.data;}
     else{
-      // upsert succeeded but RLS blocked the SELECT — retry fetch
       const retry=await sb.from('profiles').select('*').eq('id',currentUser.id).single();
       if(!retry.error)data=retry.data;
     }
   }
   userProfile=data||null;
-  const missingCollege=!userProfile?.college||userProfile.college.trim()==='';
-  const missingYear=!userProfile?.year||userProfile.year.trim()==='';
-  const missingUsername=!userProfile?.username||userProfile.username.trim()==='';
-  if(missingCollege||missingYear||missingUsername){
-    hideLoading();buildAuthBg();showScreen('college-screen');initIcons();
-    // Pre-fill name field with Google suggestion if we have one and username is missing
-    if(missingUsername){
-      const suggestedName=currentUser.user_metadata?.full_name||currentUser.user_metadata?.name||currentUser.email?.split('@')[0]||'';
-      const nameInput=document.getElementById('name-input');
-      if(nameInput&&suggestedName)nameInput.value=suggestedName;
-    }
-    return'needs-college';
-  }
-  if(userProfile&&userProfile.year&&!is2ndYear(userProfile.year)){showComingSoon(userProfile.year);return'coming-soon';}
-  return'ok';
+  const blank=v=>!v||String(v).trim()==='';
+  return(blank(userProfile?.college)||blank(userProfile?.year)||blank(userProfile?.username))?'needs-profile':'ok';
 }
 
+// Guests are never recorded. We only remember on THIS device that a guest finished today's puzzle,
+// so signing in afterwards can't be used to play (and record) the same puzzle a second time.
+function readGuestMarker(){
+  try{const m=JSON.parse(localStorage.getItem('tmt_guest_result')||'null');return!!(m&&DAILY&&m.date===DAILY.date&&m.id===DAILY.id);}catch(e){return false;}
+}
 async function checkAlreadyCompleted(){
-  if(!currentUser)return false;
-  try{const{data}=await sb.from('completions').select('id').eq('user_id',currentUser.id).eq('puzzle_date',getTodayString());return!!(data&&data.length>0);}catch(e){return false;}
+  guestOnlyResult=false;
+  if(currentUser&&DAILY){
+    try{const{data}=await sb.from('completions').select('id').eq('user_id',currentUser.id).eq('puzzle_date',DAILY.date);if(data&&data.length>0)return true;}catch(e){}
+  }
+  if(readGuestMarker()){guestOnlyResult=true;return true;}
+  return false;
 }
 
+// Only signed-in users ever reach this. Returns true when the result is stored.
 async function saveCompletion(t,r){
-  if(!currentUser)return;
-  if(!checkRateLimit())return;
+  if(!currentUser||!DAILY)return false;
+  if(!checkRateLimit())return false;
   try{
-    await sb.from('completions').insert({user_id:currentUser.id,puzzle_date:getTodayString(),time_seconds:t,revealed:r});
+    const{error}=await sb.from('completions').insert({user_id:currentUser.id,puzzle_date:DAILY.date,puzzle_id:DAILY.id,time_seconds:t,revealed:r});
+    if(error){
+      if(error.code==='23505')return true;      // already submitted — fine
+      throw error;
+    }
+    return true;
   }catch(e){
-    if(e.code==='23505')return; // uniqueness constraint — already submitted, ignore silently
     if(window.Sentry)Sentry.captureException(e);
     console.log('Save error:',e);
+    return false;
   }
 }
 
@@ -807,10 +943,11 @@ function confirmDeleteAccount(){
 async function deleteAccount(){
   if(!currentUser)return;
   try{
-    await sb.from('completions').delete().eq('user_id',currentUser.id);
-    await sb.from('profiles').delete().eq('id',currentUser.id);
+    // Runs on the server (delete_my_account in supabase/003): removes results, profile and login.
+    const{error}=await sb.rpc('delete_my_account');
+    if(error)throw error;
     localStorage.removeItem('tmt_progress');
-    await sb.auth.signOut();
+    await sb.auth.signOut({scope:'local'});
   }catch(e){
     if(window.Sentry)Sentry.captureException(e);
     console.error('Delete account error:',e);
@@ -835,8 +972,7 @@ async function saveCollegePrompt(){
     // Guard: userProfile may be null if the earlier insert returned no data due to RLS
     if(!userProfile)userProfile={id:currentUser.id};
     userProfile.username=username;userProfile.college=college;userProfile.year=year;userProfile.show_on_leaderboard=consent;
-    if(!is2ndYear(year)){showComingSoon(year);return;}
-    await loadPuzzle();
+    await afterAuthReady();
   }catch(e){
     if(window.Sentry)Sentry.captureException(e);
     document.getElementById('college-error').textContent='Something went wrong, try again';
@@ -845,6 +981,9 @@ async function saveCollegePrompt(){
 
 // ── SETTINGS ──
 function openSettingsModal(){
+  const signedIn=!!currentUser;
+  document.getElementById('settings-account-section').style.display=signedIn?'':'none';
+  document.getElementById('settings-guest-section').style.display=signedIn?'none':'';
   document.getElementById('settings-name-val').textContent=userProfile?.username||'Not set';
   document.getElementById('settings-year-val').textContent=userProfile?.year||'Not set';
   document.getElementById('settings-college-val').textContent=userProfile?.college||'Not set';
@@ -874,7 +1013,6 @@ async function saveEditYear(){
     document.getElementById('settings-year-val').textContent=val;
     document.getElementById('edit-year-modal').classList.remove('open');
     document.getElementById('settings-modal').classList.remove('open');
-    if(!is2ndYear(val)){showComingSoon(val);}else{await loadPuzzle();}
   });
 }
 function openEditCollege(){
@@ -947,150 +1085,195 @@ function showConfirm(title,sub,cb,danger=false){
 function closeConfirm(){document.getElementById('confirm-overlay').classList.remove('open');_confirmCallback=null;}
 document.getElementById('confirm-ok-btn').onclick=()=>{const cb=_confirmCallback;closeConfirm();if(cb)cb();};
 
-// ── LEADERBOARD ──
+// ── LEADERBOARD (Daily Crossword only; viewing is public, submitting needs an account) ──
 async function fetchLeaderboard(){
+  if(!sb||!DAILY)return[];
   const{data}=await sb.from('completions')
     .select(`user_id,time_seconds,profiles!inner(username,college,show_on_leaderboard)`)
-    .eq('puzzle_date',getTodayString()).order('time_seconds',{ascending:true}).limit(100);
+    .eq('puzzle_date',DAILY.date).order('time_seconds',{ascending:true}).limit(100);
   return data||[];
 }
 async function openLeaderboard(){
   document.getElementById('lb-modal').classList.add('open');
-  document.getElementById('lb-date').textContent=new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+  document.getElementById('lb-date').textContent=DAILY?fmtDateLong(DAILY.date):'';
   document.getElementById('lb-content').innerHTML='<div class="lb-loading">Loading...</div>';
   document.getElementById('lb-your-rank').style.display='none';
+  const guestHint=currentUser?'':'<div class="lb-guest-hint">Playing as a guest? <a onclick="closeLbModal();openAuth()">Sign in</a> to put your time here.</div>';
   const rows=await fetchLeaderboard();
-  // Split: visible rows (show_on_leaderboard=true) and check if current user opted out
   const visibleRows=rows.filter(r=>{const prof=Array.isArray(r.profiles)?r.profiles[0]:r.profiles;return prof?.show_on_leaderboard!==false;});
-  const myFullRow=rows.find(r=>r.user_id===currentUser?.id);
+  const myFullRow=currentUser?rows.find(r=>r.user_id===currentUser.id):null;
   const iOptedOut=myFullRow&&(Array.isArray(myFullRow.profiles)?myFullRow.profiles[0]:myFullRow.profiles)?.show_on_leaderboard===false;
-  if(!visibleRows.length&&!myFullRow){document.getElementById('lb-content').innerHTML='<div class="lb-empty">No completions yet today — be the first!</div>';return;}
-  if(!visibleRows.length){document.getElementById('lb-content').innerHTML='<div class="lb-empty">No public completions yet today.</div>';}
+  if(!visibleRows.length&&!myFullRow){document.getElementById('lb-content').innerHTML='<div class="lb-empty">No completions yet today \u2014 be the first!</div>'+guestHint;return;}
+  if(!visibleRows.length){document.getElementById('lb-content').innerHTML='<div class="lb-empty">No public completions yet today.</div>'+guestHint;}
   else{
     let myRank=null;
     const html=visibleRows.map((r,i)=>{
-      const isMe=r.user_id===currentUser?.id;if(isMe)myRank=i+1;
+      const isMe=!!currentUser&&r.user_id===currentUser.id;if(isMe)myRank=i+1;
       const rc=i===0?'gold':i===1?'silver':i===2?'bronze':'';
-      const medal=i===0?'🥇':i===1?'🥈':i===2?'🥉':`${i+1}`;
+      const medal=i===0?'\u{1F947}':i===1?'\u{1F948}':i===2?'\u{1F949}':`${i+1}`;
       const prof=Array.isArray(r.profiles)?r.profiles[0]:r.profiles;
-      const name=prof?.username||'Anonymous';
-      const college=prof?.college?`<span class="lb-college"> · ${prof.college}</span>`:'';
+      const name=esc(prof?.username||'Anonymous');
+      const college=prof?.college?`<span class="lb-college"> \u00b7 ${esc(prof.college)}</span>`:'';
       return`<div class="lb-row${isMe?' me':''}"><div class="lb-rank ${rc}">${medal}</div><div class="lb-name">${name}${isMe?' (you)':''}${college}</div><div class="lb-time">${formatTime(r.time_seconds)}</div></div>`;
     }).join('');
-    document.getElementById('lb-content').innerHTML=`<div class="lb-list">${html}</div>`;
+    document.getElementById('lb-content').innerHTML=`<div class="lb-list">${html}</div>`+guestHint;
     if(myRank){document.getElementById('lb-your-rank').style.display='block';document.getElementById('lb-rank-val').textContent=`#${myRank} today`;}
     else if(iOptedOut){document.getElementById('lb-your-rank').style.display='block';document.getElementById('lb-rank-val').textContent='No rank available (leaderboard hidden in settings)';}
-    else if(myFullRow){document.getElementById('lb-your-rank').style.display='block';document.getElementById('lb-rank-val').textContent=`#${visibleRows.findIndex(r=>r.user_id===currentUser?.id)+1} today`;}
   }
 }
 function closeLbModal(e){if(!e||e.target===document.getElementById('lb-modal'))document.getElementById('lb-modal').classList.remove('open');}
 function openLeaderboardFromSuccess(){document.getElementById('success-overlay').classList.remove('open');openLeaderboard();}
 
 // ── PUZZLE LOADER ──
-async function loadPuzzle(){
-  // Safety net — never load puzzle if college or year not set
-  if(!userProfile?.college||userProfile.college.trim()===''||!userProfile?.year||userProfile.year.trim()===''){
-    hideLoading();buildAuthBg();showScreen('college-screen');initIcons();
-    return;
-  }
-  const today=getTodayString();
+// The server decides which crossword is today's (get_todays_crossword in supabase/001); the grid and clues
+// are static files in content/crosswords/<id>.json.
+const CONTENT_BASE='content/';
+async function fetchJSON(url,ms=8000){
+  const ctrl=new AbortController();const t=setTimeout(()=>ctrl.abort(),ms);
+  try{const r=await fetch(url,{signal:ctrl.signal,cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);return await r.json();}
+  finally{clearTimeout(t);}
+}
+function normalizePuzzle(d,id){
+  if(!d||!Array.isArray(d.solution)||!d.clues||!Array.isArray(d.clues.across)||!Array.isArray(d.clues.down)||!d.size)throw new Error('Malformed crossword '+id);
+  return{...d,id:d.id||id,topic:d.title||d.topic||'Crossword'};
+}
+async function fetchCrossword(id){return normalizePuzzle(await fetchJSON(`${CONTENT_BASE}crosswords/${encodeURIComponent(id)}.json`),id);}
+
+async function fetchDailySelection(){
+  if(!sb)throw new Error('Backend unavailable');
   try{
-    const ctrl=new AbortController();const ft=setTimeout(()=>ctrl.abort(),8000);
-    const res=await fetch(`puzzles/${today}.json?d=${today}`,{signal:ctrl.signal,cache:'no-store'});
-    clearTimeout(ft);if(!res.ok)throw new Error('not found');
-    PUZZLE=await res.json();
+    const{data,error}=await sb.rpc('get_todays_crossword');
+    if(error)throw error;
+    const row=Array.isArray(data)?data[0]:data;
+    if(!row)return{none:true};
+    const sel={date:row.out_date,id:row.out_crossword_id,cycle:row.out_cycle,nextRollover:row.out_next_rollover};
+    try{localStorage.setItem('tmt_daily',JSON.stringify(sel));}catch(e){}
+    return sel;
+  }catch(e){
+    // Offline fallback: reuse the selection we already received, until the server-announced rollover.
+    try{const c=JSON.parse(localStorage.getItem('tmt_daily')||'null');if(c&&c.id&&c.nextRollover&&Date.now()<new Date(c.nextRollover).getTime())return c;}catch(_){}
+    throw e;
+  }
+}
+
+async function loadPuzzle(){
+  try{
+    const sel=await fetchDailySelection();
+    if(sel.none){DAILY=null;PUZZLE=null;await showNoPuzzle('none');return;}
+    DAILY=sel;
+    PUZZLE=await fetchCrossword(sel.id);
     puzzleAlreadyCompleted=await checkAlreadyCompleted();
-    await loadArchiveData();
+    await loadPracticeData();
+    scheduleRollover();
     showStartScreen();
   }catch(e){
     if(window.Sentry&&e.name!=='AbortError')Sentry.captureException(e);
-    showNoPuzzle(today);
+    await showNoPuzzle('error');
   }
 }
 
-async function loadArchiveData(){
-  const yesterday=getYesterdayString();const today=getTodayString();
-  try{const r=await fetch(`puzzles/${yesterday}.json`);if(r.ok){YESTERDAY_PUZZLE=await r.json();document.getElementById('archive-btn').classList.remove('hidden');document.getElementById('archive-yesterday-sub').textContent=`${new Date(yesterday+'T00:00:00').toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'})} · ${YESTERDAY_PUZZLE.topic}`;}else{YESTERDAY_PUZZLE=null;}}catch(e){YESTERDAY_PUZZLE=null;}
-  try{
-    const r=await fetch(`puzzles/index.json`);
-    if(r.ok){const idx=await r.json();PUZZLE_INDEX=idx.filter(d=>d!==today&&d!==yesterday);}
-    else{PUZZLE_INDEX=await probePuzzleDates(today,yesterday);}
-  }catch(e){PUZZLE_INDEX=await probePuzzleDates(today,yesterday);}
-  document.getElementById('random-archive-option').style.display=PUZZLE_INDEX.length>0?'flex':'none';
-  if(YESTERDAY_PUZZLE||PUZZLE_INDEX.length>0){
-    document.getElementById('archive-btn').classList.remove('hidden');
-    const npa=document.getElementById('no-puzzle-archive-btn');if(npa)npa.classList.remove('hidden');
+async function loadPracticeData(){
+  YESTERDAY_ENTRY=null;PRACTICE_INDEX=[];
+  try{const idx=await fetchJSON(CONTENT_BASE+'index.json');PRACTICE_INDEX=(idx.crosswords||[]).filter(c=>!DAILY||c.id!==DAILY.id);}catch(e){}
+  if(DAILY&&sb){
+    try{
+      const ys=ymdMinusOne(DAILY.date);
+      const{data}=await sb.from('daily_selections').select('crossword_id').eq('selection_date',ys).maybeSingle();
+      const meta=data&&PRACTICE_INDEX.find(c=>c.id===data.crossword_id);   // only offer it if it is still published
+      if(meta){YESTERDAY_ENTRY={id:meta.id,date:ys,title:meta.title};
+        document.getElementById('archive-yesterday-sub').textContent=`${new Date(ys+'T00:00:00').toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'})} \u00b7 ${meta.title}`;}
+    }catch(e){}
   }
+  document.getElementById('archive-yesterday-opt').style.display=YESTERDAY_ENTRY?'flex':'none';
+  document.getElementById('random-archive-option').style.display=PRACTICE_INDEX.length>0?'flex':'none';
+  const any=!!YESTERDAY_ENTRY||PRACTICE_INDEX.length>0;
+  document.getElementById('archive-btn').classList.toggle('hidden',!any);
+  const npa=document.getElementById('no-puzzle-archive-btn');if(npa)npa.classList.toggle('hidden',!any);
 }
 
-async function probePuzzleDates(today,yesterday){
-  const found=[];const d=new Date(yesterday+'T00:00:00');d.setDate(d.getDate()-1);
-  for(let i=0;i<60;i++){
-    const ds=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-    try{const r=await fetch(`puzzles/${ds}.json`,{method:'HEAD'});if(r.ok)found.push(ds);else break;}catch(e){break;}
-    d.setDate(d.getDate()-1);
-  }
-  return found;
+// ── ROLLOVER (a new day starts at midnight in the server's timezone) ──
+function rolloverDue(){return!!(DAILY&&DAILY.nextRollover&&Date.now()>=new Date(DAILY.nextRollover).getTime());}
+function scheduleRollover(){
+  clearTimeout(rolloverTimer);
+  if(!DAILY||!DAILY.nextRollover)return;
+  const ms=new Date(DAILY.nextRollover).getTime()-Date.now();
+  if(ms>0&&ms<2147000000)rolloverTimer=setTimeout(checkRollover,ms+1500);
 }
+// Never pull someone out of a puzzle they are playing; the new day loads when they go back home.
+function checkRollover(){
+  if(!rolloverDue())return;
+  if(document.getElementById('game-screen').classList.contains('active'))return;
+  loadPuzzle();
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkRollover();});
 
-// ── ARCHIVE MODE ──
+// ── PRACTICE MODE (never touches the daily cycle or the leaderboard) ──
 function openArchiveModal(){document.getElementById('archive-modal').classList.add('open');}
 function closeArchiveModal(e){if(!e||e.target===document.getElementById('archive-modal'))document.getElementById('archive-modal').classList.remove('open');}
 async function startArchiveGame(type){
-  closeArchiveModal();let puzzleData=null;
-  if(type==='yesterday'){puzzleData=YESTERDAY_PUZZLE;}
-  else if(type==='random'&&PUZZLE_INDEX.length>0){const date=PUZZLE_INDEX[Math.floor(Math.random()*PUZZLE_INDEX.length)];try{const r=await fetch(`puzzles/${date}.json`);if(r.ok)puzzleData=await r.json();}catch(e){}}
-  if(!puzzleData)return;
+  closeArchiveModal();
+  let entry=null;
+  if(type==='yesterday')entry=YESTERDAY_ENTRY;
+  else if(type==='random'&&PRACTICE_INDEX.length>0)entry=PRACTICE_INDEX[Math.floor(Math.random()*PRACTICE_INDEX.length)];
+  if(!entry)return;
+  let puzzleData;try{puzzleData=await fetchCrossword(entry.id);}catch(e){return;}
   _todayPuzzleBackup=PUZZLE;PUZZLE=puzzleData;archiveMode=true;
   document.getElementById('game-screen').setAttribute('data-archive','true');
-  document.querySelector('.archive-badge').textContent=type==='random'?'Archive Puzzle':'Yesterday\'s Puzzle';
+  document.querySelector('.archive-badge').textContent=type==='random'?'Practice Puzzle':'Yesterday\'s Puzzle';
   showScreen('game-screen');initGame();
 }
 function exitArchiveMode(){
   archiveMode=false;document.getElementById('game-screen').removeAttribute('data-archive');
   clearInterval(timerInterval);timerInterval=null;PUZZLE=_todayPuzzleBackup;
   document.getElementById('success-overlay').classList.remove('open');
-  if(PUZZLE){showStartScreen();}else{showNoPuzzle(getTodayString());}
+  if(rolloverDue()){loadPuzzle();return;}
+  if(PUZZLE&&DAILY){showStartScreen();}else{showNoPuzzle(lastNoPuzzleReason);}
 }
 
 function showStartScreen(){
-  hideLoading();if(countdownInterval)clearInterval(countdownInterval);
-  const d=new Date();
-  document.getElementById('start-date').textContent=d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+  hideLoading();
+  const guest=!currentUser;
+  document.getElementById('start-date').textContent=fmtDateLong(DAILY.date);
   document.getElementById('start-topic').textContent=PUZZLE.topic;
   document.getElementById('start-topic-label').textContent="Today's Topic";
-  if(puzzleAlreadyCompleted&&PUZZLE.next_topic&&PUZZLE.next_topic!=='TBD'){document.getElementById('start-topic').textContent=PUZZLE.next_topic;document.getElementById('start-topic-label').textContent="Tomorrow's Topic";}
-  document.getElementById('start-username').textContent=userProfile?.username||currentUser?.email?.split('@')[0]||'—';
+  document.getElementById('start-user-label').textContent=guest?'Playing as':'Signed in as';
+  document.getElementById('start-username').textContent=guest?'Guest':(userProfile?.username||currentUser?.email?.split('@')[0]||'\u2014');
+  document.getElementById('start-signin-btn').style.display=guest?'':'none';
+  document.getElementById('guest-note').style.display=(guest&&!puzzleAlreadyCompleted)?'flex':'none';
   const banner=document.getElementById('completed-banner');const playBtn=document.getElementById('play-btn');
-  if(puzzleAlreadyCompleted){banner.style.display='flex';playBtn.innerHTML=`<span class="ic" data-lucide="layout-grid" style="width:18px;height:18px;"></span> View Today's Board`;playBtn.classList.add('completed');}
-  else{banner.style.display='none';playBtn.innerHTML=`<span class="ic" data-lucide="play" style="width:18px;height:18px;"></span> Play Today's Puzzle`;playBtn.classList.remove('completed');}
+  if(puzzleAlreadyCompleted){
+    document.getElementById('completed-banner-text').textContent=guestOnlyResult
+      ?"You played today's puzzle as a guest, so it isn't on the leaderboard. See you tomorrow!"
+      :"You've completed today's puzzle!";
+    banner.style.display='flex';playBtn.innerHTML=`<span class="ic" data-lucide="layout-grid" style="width:18px;height:18px;"></span> View Today's Board`;playBtn.classList.add('completed');
+  }else{banner.style.display='none';playBtn.innerHTML=`<span class="ic" data-lucide="play" style="width:18px;height:18px;"></span> Play Today's Puzzle`;playBtn.classList.remove('completed');}
   const bg=document.getElementById('start-bg-grid');
   if(!bg.children.length){for(let i=0;i<300;i++){const c=document.createElement('div');c.className='start-bg-cell'+(Math.random()<0.18?' filled':'');bg.appendChild(c);}}
   showScreen('start-screen');initIcons();
 }
 
-async function showNoPuzzle(today){
-  hideLoading();document.getElementById('no-puzzle-date').textContent=today;document.getElementById('no-puzzle-topic-wrap').style.display='none';
-  showScreen('no-puzzle-screen');initIcons();startCountdown();await loadArchiveData();
-  try{const r=await fetch(`puzzles/${getYesterdayString()}.json`);if(r.ok){const yp=await r.json();if(yp.next_topic&&yp.next_topic!=='TBD'){document.getElementById('no-puzzle-next-topic').textContent=`Today's topic: ${yp.next_topic}`;document.getElementById('no-puzzle-topic-wrap').style.display='block';}}}catch(e){}
-}
-
-function startCountdown(){
-  function tick(){let t=getMidnightCountdown();if(t<=0){clearInterval(countdownInterval);loadPuzzle();return;}document.getElementById('cd-hours').textContent=String(Math.floor(t/3600)).padStart(2,'0');document.getElementById('cd-mins').textContent=String(Math.floor((t%3600)/60)).padStart(2,'0');document.getElementById('cd-secs').textContent=String(t%60).padStart(2,'0');}
-  tick();countdownInterval=setInterval(tick,1000);
+async function showNoPuzzle(reason){
+  lastNoPuzzleReason=reason||'error';
+  hideLoading();
+  document.getElementById('no-puzzle-date').style.display='none';
+  document.getElementById('no-puzzle-topic-wrap').style.display='none';
+  document.getElementById('no-puzzle-title').textContent=reason==='none'?'No Puzzle Yet':"Couldn't Load Today's Puzzle";
+  document.getElementById('no-puzzle-sub').textContent=reason==='none'?"There's no crossword published yet. Check back soon.":'Check your internet connection and try again.';
+  showScreen('no-puzzle-screen');initIcons();
+  await loadPracticeData();
 }
 
 // ── PROGRESS ──
 function saveProgress(){
-  if(!PUZZLE||archiveMode)return;
+  if(!PUZZLE||!DAILY||archiveMode)return;
   const S=PUZZLE.size,cs=[];
   for(let r=0;r<S;r++){cs[r]=[];for(let c=0;c<S;c++){if(PUZZLE.solution[r][c]==='#'){cs[r][c]=null;continue;}const cell=document.getElementById(`cell-${r}-${c}`);cs[r][c]=cell.classList.contains('correct')?'correct':cell.classList.contains('wrong')?'wrong':'';}}
-  localStorage.setItem('tmt_progress',JSON.stringify({date:getTodayString(),grid:userGrid.map(r=>[...r]),cellStates:cs,completedCells:[...completedCells],seconds,instantCheck}));
+  localStorage.setItem('tmt_progress',JSON.stringify({date:DAILY.date,id:PUZZLE.id,grid:userGrid.map(r=>[...r]),cellStates:cs,completedCells:[...completedCells],seconds,instantCheck}));
 }
 function loadProgress(){
   try{
     const raw=localStorage.getItem('tmt_progress');if(!raw)return false;
-    const state=JSON.parse(raw);if(state.date!==getTodayString())return false;
+    const state=JSON.parse(raw);if(!DAILY||state.date!==DAILY.date||state.id!==PUZZLE.id)return false;
     const S=PUZZLE.size;userGrid=state.grid;seconds=state.seconds||0;instantCheck=state.instantCheck!==undefined?state.instantCheck:true;completedCells=new Set(state.completedCells||[]);
     const toggle=document.getElementById('instant-check-toggle');if(toggle)toggle.checked=instantCheck;
     for(let r=0;r<S;r++)for(let c=0;c<S;c++){if(PUZZLE.solution[r][c]==='#')continue;const lt=document.getElementById(`letter-${r}-${c}`);if(lt)lt.textContent=userGrid[r][c]||'';const cell=document.getElementById(`cell-${r}-${c}`);const st=state.cellStates[r]&&state.cellStates[r][c];if(cell&&st)cell.classList.add(st);}
@@ -1105,6 +1288,7 @@ function goToStart(){
   if(started)saveProgress();
   clearInterval(timerInterval);timerInterval=null;
   document.getElementById('success-overlay').classList.remove('open');
+  if(rolloverDue()){loadPuzzle();return;}
   showStartScreen();
 }
 
@@ -1116,15 +1300,13 @@ document.querySelectorAll('.kb-key').forEach(btn=>{
 
 // ── GAME INIT ──
 function initGame(){
-  const d=archiveMode?new Date(PUZZLE.date+'T00:00:00'):new Date();
-  document.getElementById('date-label').textContent=d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+  document.getElementById('date-label').textContent=archiveMode?'Practice':new Date(DAILY.date+'T00:00:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
   const S=PUZZLE.size;userGrid=[];
   for(let r=0;r<S;r++){userGrid[r]=[];for(let c=0;c<S;c++)userGrid[r][c]='';}
   seconds=0;started=false;timerStopped=false;completedCells=new Set();usedReveal=false;revealPenalties=0;completionHandled=false;
   document.getElementById('timer').textContent='0:00';document.getElementById('timer').className='timer';
   buildClueList();buildGrid(computeNumbers());
-  if(!archiveMode&&PUZZLE.next_topic&&PUZZLE.next_topic!=='TBD'){document.getElementById('next-topic-val').textContent=PUZZLE.next_topic;document.getElementById('success-next-topic').style.display='block';}
-  else{document.getElementById('success-next-topic').style.display='none';}
+  document.getElementById('success-next-topic').style.display='none';   // the daily puzzle is chosen at random each day, so there is no "tomorrow's topic"
   if(!archiveMode){const restored=loadProgress();if(restored&&!puzzleAlreadyCompleted){started=true;startTimer();}}
   initIcons();requestAnimationFrame(()=>jumpToClueIndex(0));
 }
@@ -1245,8 +1427,15 @@ function checkCompletion(){
   completionHandled=true;stopTimer();
   if(archiveMode){showSuccess();return;}
   localStorage.removeItem('tmt_progress');puzzleAlreadyCompleted=true;
+  if(!currentUser){
+    // Guest: finish normally, but nothing is recorded anywhere except this device's "already played" marker.
+    try{localStorage.setItem('tmt_guest_result',JSON.stringify({date:DAILY.date,id:DAILY.id}));}catch(e){}
+    guestOnlyResult=true;
+    showSuccess();return;
+  }
   showSuccess();
-  saveCompletion(seconds,usedReveal).then(async()=>{
+  saveCompletion(seconds,usedReveal).then(async ok=>{
+    if(!ok){document.getElementById('final-rank').textContent="Couldn't save your result \u2014 check your connection.";return;}
     const rows=await fetchLeaderboard();
     const visibleRows=rows.filter(r=>{const prof=Array.isArray(r.profiles)?r.profiles[0]:r.profiles;return prof?.show_on_leaderboard!==false;});
     const myVisibleRank=visibleRows.findIndex(r=>r.user_id===currentUser?.id)+1;
@@ -1259,6 +1448,7 @@ function checkCompletion(){
 function showSuccess(){
   spawnConfetti();
   const iconEl=document.getElementById('success-icon');
+  const guest=!currentUser;
   if(archiveMode){
     iconEl.innerHTML=`<span class="ic" data-lucide="check-circle-2" style="width:52px;height:52px;color:var(--correct)"></span>`;
     document.getElementById('success-title').textContent='Well Done!';
@@ -1266,19 +1456,21 @@ function showSuccess(){
     document.getElementById('final-rank').textContent='';
     document.getElementById('final-penalty').style.display='none';
     document.getElementById('archive-success-note').style.display='block';
+    document.getElementById('guest-success-note').style.display='none';
     document.getElementById('success-lb-btn').style.display='none';
     document.getElementById('success-home-btn').textContent='Close';
-    document.getElementById('success-date').textContent=new Date(PUZZLE.date+'T00:00:00').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+    document.getElementById('success-date').textContent=PUZZLE.topic;
   }else{
     iconEl.innerHTML=`<span class="ic" data-lucide="party-popper" style="width:52px;height:52px;color:var(--accent)"></span>`;
     document.getElementById('success-title').textContent='Puzzle Complete!';
     document.getElementById('final-time').style.display='';
     document.getElementById('final-time').textContent=formatTime(seconds);
-    document.getElementById('final-rank').textContent='Fetching your rank…';
+    document.getElementById('final-rank').textContent=guest?'':'Fetching your rank\u2026';
     document.getElementById('archive-success-note').style.display='none';
+    document.getElementById('guest-success-note').style.display=guest?'block':'none';
     document.getElementById('success-lb-btn').style.display='';
     document.getElementById('success-home-btn').textContent='Back to Home';
-    document.getElementById('success-date').textContent=new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+    document.getElementById('success-date').textContent=fmtDateLong(DAILY.date);
     const pe=document.getElementById('final-penalty');
     if(revealPenalties>0){pe.textContent=`${revealPenalties} reveal${revealPenalties>1?'s':''} used (+${revealPenalties*10}s)`;pe.style.display='block';}
     else pe.style.display='none';

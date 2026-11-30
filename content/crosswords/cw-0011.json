@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "id": "cw-0011",
+  "title": "Disorders of Leucocytes and Lymphoreticular Tissues",
+  "topics": ["disorders-of-leucocytes-and-lymphoreticular-tissues"],
+  "status": "published",
+  "size": 15,
+  "solution": [
+    ["#","B","L","A","S","T","I","C","#","#","S","E","V","E","N"],
+    ["#","#","#","M","#","#","#","V","#","#","#","#","E","#","O"],
+    ["F","#","A","L","L","#","#","C","H","I","L","D","R","E","N"],
+    ["A","#","G","#","#","#","#","#","#","#","#","#","A","#","H"],
+    ["B","A","N","D","#","C","#","#","#","#","#","I","#","#","O"],
+    ["#","#","O","#","#","M","#","#","#","#","#","N","#","#","D"],
+    ["#","#","G","U","G","L","I","E","L","M","O","S","#","#","G"],
+    ["R","Y","E","#","#","#","#","#","#","#","#","I","#","#","K"],
+    ["S","#","N","#","L","Y","M","P","H","N","O","D","E","#","I"],
+    ["#","#","I","#","#","#","#","#","#","A","#","I","#","#","N"],
+    ["#","#","C","#","#","B","E","N","C","E","J","O","N","E","S"],
+    ["#","#","#","#","#","#","#","A","#","G","#","U","#","#","#"],
+    ["#","#","Y","#","S","U","P","P","R","E","S","S","I","O","N"],
+    ["#","#","E","#","#","#","#","#","#","L","#","#","#","W","#"],
+    ["H","I","S","T","I","O","C","Y","T","I","C","#","#","L","#"]
+  ],
+  "clues": {
+    "across": [
+      {"number":1,"row":0,"col":1,"len":7,"clue":"CML consists of chronic, accelerated and __ phase"},
+      {"number":4,"row":0,"col":10,"len":5,"clue":"FAB classification of AML goes from M0 to M_"},
+      {"number":8,"row":2,"col":2,"len":3,"clue":"AML and __"},
+      {"number":9,"row":2,"col":7,"len":8,"clue":"ALL is primarily a disease of __ and young adults"},
+      {"number":10,"row":4,"col":0,"len":4,"clue":"Metamyelocyte to __ form"},
+      {"number":13,"row":6,"col":2,"len":10,"clue":"M6 AML is Di __ syndrome"},
+      {"number":14,"row":7,"col":0,"len":3,"clue":"Classification of Hodgkin's Disease other than WHO"},
+      {"number":15,"row":8,"col":4,"len":9,"clue":"Juvenile CML is more often grouped with __ enlargement"},
+      {"number":17,"row":10,"col":5,"len":10,"clue":"__ proteins seen in urine of multiple myeloma"},
+      {"number":20,"row":12,"col":4,"len":11,"clue":"Leukemic cells cause __ of normal hematopoietic cells"},
+      {"number":22,"row":14,"col":0,"len":11,"clue":"Myeloid Neoplasms - Lymphoid Neoplasms - ___ Neoplasms"}
+    ],
+    "down": [
+      {"number":2,"row":0,"col":3,"len":3,"clue":"Auer rods are seen in"},
+      {"number":3,"row":0,"col":7,"len":3,"clue":"Mild Splenomegaly is seen in __ of spleen"},
+      {"number":5,"row":0,"col":12,"len":4,"clue":"Myeloproliferative disease — Polycythaemia __"},
+      {"number":6,"row":0,"col":14,"len":11,"clue":"Lukes Collins classification was used for ___ lymphoma"},
+      {"number":7,"row":2,"col":0,"len":3,"clue":"Two main classification schemes for AML are WHO and __"},
+      {"number":8,"row":2,"col":2,"len":9,"clue":"Chronic idiopathic myelofibrosis aka ___ myeloid metaplasia"},
+      {"number":11,"row":4,"col":5,"len":3,"clue":"Massive splenomegaly can be seen in"},
+      {"number":12,"row":4,"col":11,"len":9,"clue":"The onset of CML is generally __"},
+      {"number":14,"row":7,"col":0,"len":2,"clue":"Classic feature of Hodgkin's Disease are __ cells"},
+      {"number":16,"row":8,"col":9,"len":7,"clue":"M4 AML is __ type"},
+      {"number":18,"row":10,"col":7,"len":3,"clue":"__ score is elevated in Leukaemoid reaction"},
+      {"number":19,"row":12,"col":2,"len":3,"clue":"Is splenomegaly seen in CML?"},
+      {"number":21,"row":12,"col":13,"len":3,"clue":"Classic RS cell shows __ eye appearance"}
+    ]
+  },
+  "legacy": {
+    "dates": [
+      "2026-03-30"
+    ]
+  }
+}
