@@ -329,6 +329,7 @@
       <div class="auth-links">
         <button class="auth-link" id="auth-toggle-btn" onclick="toggleAuthMode()">New here? Create an account</button>
         <button class="auth-link" id="auth-forgot-btn" onclick="forgotPassword()">Forgot password?</button>
+        <button class="auth-link" id="auth-resend-btn" onclick="resendConfirmation()" style="display:none;">Resend confirmation email</button>
       </div>
       <div class="auth-error" id="auth-error"></div>
       <div class="auth-info" id="auth-info"></div>
@@ -736,18 +737,13 @@ async function handleAuthEvent(event,session){
       if(currentUser&&currentUser.id===session.user.id)return;         // token refresh / tab refocus
       await onSignedIn(session.user);
     }
-    if(event==='SIGNED_OUT'){
-      currentUser=null;userProfile=null;recoveryMode=false;
-      if(window.Sentry)Sentry.setUser(null);
-      closeSettingsModal();
-      if(DAILY&&PUZZLE){puzzleAlreadyCompleted=readGuestMarker();guestOnlyResult=puzzleAlreadyCompleted;showStartScreen();}
-      else await loadPuzzle();
-    }
+    if(event==='SIGNED_OUT'){if(currentUser||userProfile)applySignedOutState();}
   }catch(e){if(window.Sentry)Sentry.captureException(e);console.error('Auth event error:',e);}
 }
 
+let profileRetried=false;
 async function onSignedIn(user){
-  currentUser=user;
+  currentUser=user;userProfile=null;profileRetried=false;   // never show the previous person's details
   if(window.Sentry)Sentry.setUser({id:user.id});
   const status=await loadUserProfile();
   if(recoveryMode){openAuth('reset');return;}
@@ -786,6 +782,7 @@ const AUTH_COPY={
 };
 function openAuth(mode){
   authMode=mode||'signin';renderAuthMode();setAuthError('');setAuthInfo('');
+  document.getElementById('auth-resend-btn').style.display='none';
   buildAuthBg();showScreen('auth-screen');initIcons();
 }
 function renderAuthMode(){
@@ -837,14 +834,18 @@ async function submitEmailAuth(){
   const btn=document.getElementById('auth-submit-btn');btn.disabled=true;
   try{
     if(authMode==='signin'){
-      const{error}=await sb.auth.signInWithPassword({email,password});
-      if(error)throw error;                       // success continues in handleAuthEvent(SIGNED_IN)
+      const{data,error}=await sb.auth.signInWithPassword({email,password});
+      if(error)throw error;
+      // Continue right here instead of waiting for the auth event (it can be delayed in a PWA).
+      // onSignedIn is safe to run once: the event handler skips a user who is already signed in.
+      if(data&&data.user&&(!currentUser||currentUser.id!==data.user.id))await onSignedIn(data.user);
     }else if(authMode==='signup'){
       const{data,error}=await sb.auth.signUp({email,password,options:{emailRedirectTo:`${location.origin}${location.pathname}`}});
       if(error)throw error;
       if(!data.session){                          // email confirmation is switched on in Supabase
         authMode='signin';renderAuthMode();
-        setAuthInfo(`Almost there! We've sent a confirmation link to ${email}. Open it to finish creating your account, then sign in.`);
+        setAuthInfo(`Almost there! We've sent a confirmation link to ${email}. Open it (check spam too) to finish creating your account, then sign in.`);
+        showResend(email);
       }
     }else if(authMode==='reset'){
       const{error}=await sb.auth.updateUser({password});
@@ -856,7 +857,18 @@ async function submitEmailAuth(){
   }catch(e){
     if(window.Sentry&&!/invalid login|already|not confirmed/i.test(e.message||''))Sentry.captureException(e);
     setAuthError(friendlyAuthError(e));
+    if(/email not confirmed/i.test(e.message||''))showResend(email);
   }finally{btn.disabled=false;}
+}
+let _resendEmail='';
+function showResend(email){_resendEmail=email;const b=document.getElementById('auth-resend-btn');b.style.display='';b.disabled=false;b.textContent='Resend confirmation email';}
+async function resendConfirmation(){
+  const b=document.getElementById('auth-resend-btn');if(!_resendEmail||!sb)return;
+  b.disabled=true;setAuthError('');
+  const{error}=await sb.auth.resend({type:'signup',email:_resendEmail,options:{emailRedirectTo:`${location.origin}${location.pathname}`}});
+  if(error){setAuthError(friendlyAuthError(error));b.disabled=false;return;}
+  setAuthInfo(`Sent again to ${_resendEmail}. It can take a few minutes \u2014 check spam too.`);
+  b.textContent='Sent \u2713';setTimeout(()=>{b.disabled=false;b.textContent='Resend confirmation email';},30000);
 }
 async function forgotPassword(){
   setAuthError('');setAuthInfo('');
@@ -871,20 +883,25 @@ async function forgotPassword(){
 // ── PROFILE ──
 async function loadUserProfile(){
   if(!currentUser)return'ok';
-  let{data}=await sb.from('profiles').select('*').eq('id',currentUser.id).single();
-  if(!data){
-    // New account: create an empty profile. We deliberately do NOT pre-fill a public username from the
-    // email address; the person chooses their leaderboard name on the next screen.
-    const ins=await sb.from('profiles').upsert({id:currentUser.id,username:'',college:'',year:'',show_on_leaderboard:true},{onConflict:'id'}).select('*').single();
-    if(!ins.error&&ins.data){data=ins.data;}
-    else{
-      const retry=await sb.from('profiles').select('*').eq('id',currentUser.id).single();
-      if(!retry.error)data=retry.data;
-    }
+  const uid=currentUser.id;
+  const res=await sb.from('profiles').select('*').eq('id',uid).maybeSingle();
+  if(res.error){
+    // A failed lookup is NOT the same as "no profile". Never create or overwrite anything on a guess.
+    if(window.Sentry)Sentry.captureException(res.error);
+    userProfile=null;
+    return'ok';
   }
-  userProfile=data||null;
+  let data=res.data;
+  if(!data){
+    // Confirmed: this account has no profile row yet. ignoreDuplicates = ON CONFLICT DO NOTHING, so this can
+    // never overwrite an existing profile. We don't pre-fill a public username from the email address.
+    await sb.from('profiles').upsert({id:uid,username:'',college:'',year:'',show_on_leaderboard:true},{onConflict:'id',ignoreDuplicates:true});
+    const again=await sb.from('profiles').select('*').eq('id',uid).maybeSingle();
+    data=again.data||{id:uid,username:'',college:'',year:'',show_on_leaderboard:true};
+  }
+  userProfile=data;
   const blank=v=>!v||String(v).trim()==='';
-  return(blank(userProfile?.college)||blank(userProfile?.year)||blank(userProfile?.username))?'needs-profile':'ok';
+  return(blank(userProfile.college)||blank(userProfile.year)||blank(userProfile.username))?'needs-profile':'ok';
 }
 
 // Guests are never recorded. We only remember on THIS device that a guest finished today's puzzle,
@@ -919,7 +936,23 @@ async function saveCompletion(t,r){
   }
 }
 
-async function signOut(){await sb.auth.signOut();localStorage.removeItem('tmt_progress');}
+// Signing out updates the screen immediately. The server call can be slow or fail (flaky PWA connection),
+// so we never wait on it, and we always clear the locally stored session afterwards.
+function applySignedOutState(){
+  currentUser=null;userProfile=null;recoveryMode=false;profileRetried=false;
+  if(window.Sentry)Sentry.setUser(null);
+  ['settings-modal','edit-name-modal','edit-year-modal','edit-college-modal','lb-modal'].forEach(id=>{const el=document.getElementById(id);if(el)el.classList.remove('open');});
+  if(document.getElementById('game-screen').classList.contains('active'))return;   // don't yank someone out of a puzzle
+  if(DAILY&&PUZZLE){puzzleAlreadyCompleted=readGuestMarker();guestOnlyResult=puzzleAlreadyCompleted;showStartScreen();}
+  else loadPuzzle();
+}
+async function signOut(){
+  localStorage.removeItem('tmt_progress');
+  applySignedOutState();
+  if(!sb)return;
+  try{await Promise.race([sb.auth.signOut(),new Promise(r=>setTimeout(r,4000))]);}catch(e){}
+  try{await sb.auth.signOut({scope:'local'});}catch(e){}   // guarantees the stored session is gone even if the server call failed
+}
 
 // ── DELETE ACCOUNT ──
 function confirmDeleteAccount(){
@@ -947,7 +980,8 @@ async function deleteAccount(){
     const{error}=await sb.rpc('delete_my_account');
     if(error)throw error;
     localStorage.removeItem('tmt_progress');
-    await sb.auth.signOut({scope:'local'});
+    applySignedOutState();
+    try{await sb.auth.signOut({scope:'local'});}catch(_){}
   }catch(e){
     if(window.Sentry)Sentry.captureException(e);
     console.error('Delete account error:',e);
@@ -967,11 +1001,9 @@ async function saveCollegePrompt(){
   document.getElementById('college-error').textContent='';
   try{
     // upsert handles the case where the profile row was never created (e.g. RLS blocked the insert)
-    const{error}=await sb.from('profiles').upsert({id:currentUser.id,username,college,year,show_on_leaderboard:consent},{onConflict:'id'});
-    if(error){document.getElementById('college-error').textContent='Something went wrong, try again';return;}
-    // Guard: userProfile may be null if the earlier insert returned no data due to RLS
-    if(!userProfile)userProfile={id:currentUser.id};
-    userProfile.username=username;userProfile.college=college;userProfile.year=year;userProfile.show_on_leaderboard=consent;
+    const up=await sb.from('profiles').upsert({id:currentUser.id,username,college,year,show_on_leaderboard:consent},{onConflict:'id'}).select();
+    if(up.error||!up.data||up.data.length===0){document.getElementById('college-error').textContent='Something went wrong, try again';return;}
+    userProfile={...(userProfile||{}),...up.data[0]};
     await afterAuthReady();
   }catch(e){
     if(window.Sentry)Sentry.captureException(e);
@@ -980,6 +1012,29 @@ async function saveCollegePrompt(){
 }
 
 // ── SETTINGS ──
+function refreshProfileUI(){
+  const set=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v||'Not set';};
+  set('settings-name-val',userProfile?.username);set('settings-year-val',userProfile?.year);set('settings-college-val',userProfile?.college);
+  if(document.getElementById('start-screen').classList.contains('active')&&DAILY&&PUZZLE)showStartScreen();
+}
+// Returns '' on success, otherwise a message to show. Verifies a row was really changed (a silent 0-row update
+// used to look like success) and falls back to creating the row if it was missing.
+async function saveProfileFields(patch){
+  if(!currentUser)return'Please sign in again';
+  try{
+    let{data,error}=await sb.from('profiles').update(patch).eq('id',currentUser.id).select();
+    if(error)return'Something went wrong';
+    if(!data||data.length===0){
+      const full={id:currentUser.id,username:userProfile?.username||'',college:userProfile?.college||'',year:userProfile?.year||'',show_on_leaderboard:userProfile?.show_on_leaderboard!==false,...patch};
+      const up=await sb.from('profiles').upsert(full,{onConflict:'id'}).select();
+      if(up.error||!up.data||up.data.length===0)return'Could not save. Please sign out, sign in again and retry.';
+      data=up.data;
+    }
+    userProfile={...(userProfile||{}),...data[0]};
+    refreshProfileUI();
+    return'';
+  }catch(e){if(window.Sentry)Sentry.captureException(e);return'Something went wrong';}
+}
 function openSettingsModal(){
   const signedIn=!!currentUser;
   document.getElementById('settings-account-section').style.display=signedIn?'':'none';
@@ -995,10 +1050,8 @@ function closeEditName(e){if(!e||e.target===document.getElementById('edit-name-m
 async function saveEditName(){
   const val=document.getElementById('edit-name-input').value.trim();
   if(!val){document.getElementById('edit-name-error').textContent='Please enter your name';return;}
-  const{error}=await sb.from('profiles').update({username:val}).eq('id',currentUser.id);
-  if(error){document.getElementById('edit-name-error').textContent='Something went wrong';return;}
-  userProfile.username=val;
-  document.getElementById('settings-name-val').textContent=val;
+  const err=await saveProfileFields({username:val});
+  if(err){document.getElementById('edit-name-error').textContent=err;return;}
   document.getElementById('edit-name-modal').classList.remove('open');
 }
 function openEditYear(){document.getElementById('edit-year-select').value=userProfile?.year||'';document.getElementById('edit-year-error').textContent='';document.getElementById('edit-year-modal').classList.add('open');}
@@ -1007,10 +1060,8 @@ async function saveEditYear(){
   const val=document.getElementById('edit-year-select').value;
   if(!val){document.getElementById('edit-year-error').textContent='Please select a year';return;}
   showConfirm('Change Year',`Set your year to "${val}"?`,async()=>{
-    const{error}=await sb.from('profiles').update({year:val}).eq('id',currentUser.id);
-    if(error){document.getElementById('edit-year-error').textContent='Something went wrong';return;}
-    userProfile.year=val;
-    document.getElementById('settings-year-val').textContent=val;
+    const err=await saveProfileFields({year:val});
+    if(err){document.getElementById('edit-year-error').textContent=err;return;}
     document.getElementById('edit-year-modal').classList.remove('open');
     document.getElementById('settings-modal').classList.remove('open');
   });
@@ -1061,10 +1112,8 @@ async function saveEditCollege(){
   const val=document.getElementById('edit-college-input').value.trim();
   if(!val){document.getElementById('edit-college-error').textContent='Please select your college from the list';return;}
   showConfirm('Change College',`Set your college to "${val}"?`,async()=>{
-    const{error}=await sb.from('profiles').update({college:val}).eq('id',currentUser.id);
-    if(error){document.getElementById('edit-college-error').textContent='Something went wrong';return;}
-    userProfile.college=val;
-    document.getElementById('settings-college-val').textContent=val;
+    const err=await saveProfileFields({college:val});
+    if(err){document.getElementById('edit-college-error').textContent=err;return;}
     document.getElementById('edit-college-modal').classList.remove('open');
   });
 }
@@ -1237,7 +1286,11 @@ function showStartScreen(){
   document.getElementById('start-topic').textContent=PUZZLE.topic;
   document.getElementById('start-topic-label').textContent="Today's Topic";
   document.getElementById('start-user-label').textContent=guest?'Playing as':'Signed in as';
-  document.getElementById('start-username').textContent=guest?'Guest':(userProfile?.username||currentUser?.email?.split('@')[0]||'\u2014');
+  document.getElementById('start-username').textContent=guest?'Guest':(userProfile?.username||'\u2026');
+  if(!guest&&!userProfile&&!profileRetried){
+    profileRetried=true;
+    loadUserProfile().then(st=>{if(!currentUser||!userProfile)return;if(st==='needs-profile')showProfileSetup();else if(document.getElementById('start-screen').classList.contains('active'))showStartScreen();});
+  }
   document.getElementById('start-signin-btn').style.display=guest?'':'none';
   document.getElementById('guest-note').style.display=(guest&&!puzzleAlreadyCompleted)?'flex':'none';
   const banner=document.getElementById('completed-banner');const playBtn=document.getElementById('play-btn');
