@@ -58,6 +58,38 @@
   .auth-content{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;width:100%;max-width:360px;}
   .logo-sub{display:block;font-family:var(--font-body);font-size:.32em;font-weight:700;letter-spacing:.32em;text-transform:uppercase;margin-top:.5em;color:var(--text-muted);}
   .logo .logo-sub{font-size:8px;letter-spacing:2.5px;margin-top:3px;}
+  /* ── Topics library + Daily Anagram (Phases 5 & 7) ── */
+  .start-row2{display:flex;gap:10px;width:100%;margin-top:10px;}
+  .start-row2 .leaderboard-btn{flex:1;min-width:0;padding:13px 8px;font-size:14px;}
+  #topics-screen,#anagram-screen{align-items:center;padding:16px 16px 40px;overflow-y:auto;position:relative;}
+  .sub-wrap{width:100%;max-width:460px;}
+  .sub-head{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+  .sub-back{width:40px;height:40px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:var(--surface);border:1px solid var(--border);border-radius:12px;color:var(--text);cursor:pointer;-webkit-appearance:none;}
+  .sub-title{font-family:var(--font-display);font-size:22px;font-weight:700;color:var(--text);}
+  .sub-note{font-size:12.5px;color:var(--text-muted);line-height:1.5;margin:-6px 0 12px;}
+  .topic-search{width:100%;padding:13px 14px;border:1.5px solid var(--border);border-radius:12px;background:var(--surface);font-size:16px;font-family:var(--font-body);color:var(--text);margin-bottom:12px;-webkit-appearance:none;}
+  .topic-item{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:14px 16px;margin-bottom:8px;background:var(--surface);border:1px solid var(--border);border-radius:14px;cursor:pointer;text-align:left;font-family:var(--font-body);color:var(--text);-webkit-appearance:none;}
+  .topic-item:active{background:var(--border);}
+  .topic-item .t-name{font-size:15px;font-weight:600;}
+  .topic-item .t-count{font-size:12px;color:var(--text-muted);white-space:nowrap;}
+  .cw-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 16px;margin-bottom:8px;background:var(--surface);border:1px solid var(--border);border-radius:14px;}
+  .cw-item .c-name{font-size:15px;font-weight:600;color:var(--text);}
+  .cw-item .c-sub{font-size:12px;color:var(--text-muted);margin-top:2px;}
+  .cw-item button{flex-shrink:0;padding:9px 16px;background:var(--accent);color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:700;font-family:var(--font-body);cursor:pointer;-webkit-appearance:none;}
+  .cw-item button:disabled{background:var(--border);color:var(--text-muted);cursor:not-allowed;}
+  .topic-empty{text-align:center;color:var(--text-muted);font-size:14px;padding:28px 8px;}
+  .an-card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:20px 16px;text-align:center;}
+  .an-tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin:6px 0 16px;}
+  .an-tile{width:40px;height:46px;display:flex;align-items:center;justify-content:center;background:var(--bg);border:1.5px solid var(--border);border-radius:10px;font-family:var(--font-display);font-size:22px;font-weight:700;color:var(--text);}
+  .an-tiles.done .an-tile{background:var(--correct-bg);border-color:var(--correct);color:var(--correct);}
+  .an-hint{font-size:14px;color:var(--text);line-height:1.5;margin-bottom:14px;}
+  .an-hint b{color:var(--text-muted);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;display:block;margin-bottom:3px;}
+  .an-input{width:100%;padding:13px;border:1.5px solid var(--border);border-radius:12px;background:var(--bg);font-size:20px;font-weight:700;letter-spacing:4px;text-align:center;text-transform:uppercase;font-family:var(--font-body);color:var(--text);margin-bottom:10px;-webkit-appearance:none;}
+  .an-msg{min-height:22px;font-size:14px;font-weight:600;margin-bottom:8px;color:var(--text-muted);}
+  .an-msg.good{color:var(--correct);} .an-msg.bad{color:var(--wrong);}
+  .an-row{display:flex;gap:10px;}
+  .an-row button{flex:1;padding:13px;border-radius:12px;font-size:15px;font-weight:700;font-family:var(--font-body);cursor:pointer;-webkit-appearance:none;}
+  .an-primary{background:var(--accent);color:#fff;border:none;} .an-secondary{background:none;color:var(--text);border:1.5px solid var(--border);}
   /* ── Guest / sign-in (Phase 3) ── */
   .auth-divider{display:flex;align-items:center;gap:10px;color:var(--text-muted);font-size:12px;margin:10px 0 14px;}
   .auth-divider::before,.auth-divider::after{content:'';flex:1;height:1px;background:var(--border);}
@@ -418,7 +450,44 @@
     <div class="completed-banner" id="completed-banner" style="display:none;"><span class="ic" data-lucide="circle-check" style="width:16px;height:16px;color:var(--correct)"></span><span id="completed-banner-text">You've completed today's puzzle!</span></div>
     <button class="play-btn" id="play-btn" onclick="startGame()"><span class="ic" data-lucide="play" style="width:18px;height:18px;"></span>Play Today's Puzzle</button>
     <button class="leaderboard-btn" onclick="openLeaderboard()"><span class="ic" data-lucide="trophy" style="width:18px;height:18px;color:var(--accent);"></span>Today's Leaderboard</button>
+    <div class="start-row2">
+      <button class="leaderboard-btn" id="topics-btn" onclick="openTopics()"><span class="ic" data-lucide="library" style="width:18px;height:18px;color:var(--accent);"></span>Browse Topics</button>
+      <button class="leaderboard-btn" id="anagram-btn" onclick="openAnagram()"><span class="ic" data-lucide="shuffle" style="width:18px;height:18px;color:var(--accent);"></span>Daily Anagram</button>
+    </div>
     <div class="start-rules">Tap a cell · Tap again to flip direction<br>Use arrows to move between clues<br>Reveal penalty: +10s per reveal</div>
+  </div>
+</div>
+
+<div id="topics-screen" class="screen">
+  <div class="sub-wrap">
+    <div class="sub-head">
+      <button class="sub-back" onclick="topicsBack()" aria-label="Back"><span class="ic" data-lucide="arrow-left" style="width:20px;height:20px;"></span></button>
+      <div class="sub-title" id="topics-title">Topics</div>
+    </div>
+    <div class="sub-note" id="topics-note">Practice any crossword whenever you like. Practice never affects the Daily Crossword or its leaderboard.</div>
+    <input class="topic-search" id="topic-search" type="search" placeholder="Search topics…" oninput="renderTopics()" autocomplete="off" autocapitalize="none" spellcheck="false" />
+    <div id="topics-list"></div>
+    <div class="auth-error" id="topics-msg"></div>
+  </div>
+</div>
+
+<div id="anagram-screen" class="screen">
+  <div class="sub-wrap">
+    <div class="sub-head">
+      <button class="sub-back" onclick="anagramBack()" aria-label="Back"><span class="ic" data-lucide="arrow-left" style="width:20px;height:20px;"></span></button>
+      <div class="sub-title">Daily Anagram</div>
+    </div>
+    <div class="sub-note">Unscramble today's medical term. Everyone gets the same one, and there is no timer or leaderboard.</div>
+    <div class="an-card" id="an-card">
+      <div class="an-tiles" id="an-tiles"></div>
+      <div class="an-hint" id="an-hint"></div>
+      <div id="an-controls">
+        <input class="an-input" id="an-input" type="text" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="Your answer" onkeydown="if(event.key==='Enter')submitAnagram()" />
+        <div class="an-msg" id="an-msg"></div>
+        <div class="an-row"><button class="an-primary" id="an-check" onclick="submitAnagram()">Check</button><button class="an-secondary" id="an-giveup" onclick="giveUpAnagram()">Give up</button></div>
+      </div>
+      <div class="an-msg" id="an-status"></div>
+    </div>
   </div>
 </div>
 
@@ -918,22 +987,33 @@ async function checkAlreadyCompleted(){
   return false;
 }
 
-// Only signed-in users ever reach this. Returns true when the result is stored.
+// Only signed-in users ever reach this. The SERVER checks the grid, the date and the time (submit_daily_result in
+// supabase/004); the browser can no longer write to the leaderboard table directly.
+// Returns {ok:true} or {ok:false,msg:'...'}.
+function gridRowsForSubmit(){
+  const S=PUZZLE.size,rows=[];
+  for(let r=0;r<S;r++){let row='';for(let c=0;c<S;c++){row+=PUZZLE.solution[r][c]==='#'?'#':String(userGrid[r][c]||' ').toUpperCase();}rows.push(row);}
+  return rows;
+}
 async function saveCompletion(t,r){
-  if(!currentUser||!DAILY)return false;
-  if(!checkRateLimit())return false;
-  try{
-    const{error}=await sb.from('completions').insert({user_id:currentUser.id,puzzle_date:DAILY.date,puzzle_id:DAILY.id,time_seconds:t,revealed:r});
-    if(error){
-      if(error.code==='23505')return true;      // already submitted — fine
+  if(!currentUser||!DAILY)return{ok:false,msg:"You're not signed in."};
+  if(!checkRateLimit())return{ok:false,msg:'Please wait a moment and try again.'};
+  const args={p_date:DAILY.date,p_grid:gridRowsForSubmit(),p_time_seconds:Math.max(0,Math.round(t)),p_revealed:!!r};
+  for(let attempt=0;attempt<4;attempt++){
+    try{
+      const{data,error}=await sb.rpc('submit_daily_result',args);
+      if(!error)return{ok:true,status:data&&data.status};
+      const m=(error.message||'')+' '+(error.hint||'');
+      if(/no_attempt/.test(m)){await sb.rpc('start_daily_attempt');await new Promise(res=>setTimeout(res,1500));continue;}   // e.g. signed in part-way through
+      if(/too_fast/.test(m)){const wait=Math.min(40,parseInt(error.hint,10)||5);document.getElementById('final-rank').textContent='Saving your result\u2026';await new Promise(res=>setTimeout(res,(wait+1)*1000));continue;}
+      if(/wrong_day/.test(m))return{ok:false,msg:"This puzzle's day has ended, so the result can't be recorded."};
+      if(/incorrect_grid|implausible_time/.test(m))return{ok:false,msg:"We couldn't verify this result, so it wasn't recorded."};
       throw error;
+    }catch(e){
+      if(attempt===3||!/fetch|network|timeout/i.test((e&&e.message)||'')){if(window.Sentry)Sentry.captureException(e);console.log('Save error:',e);return{ok:false,msg:"Couldn't save your result \u2014 check your connection."};}
     }
-    return true;
-  }catch(e){
-    if(window.Sentry)Sentry.captureException(e);
-    console.log('Save error:',e);
-    return false;
   }
+  return{ok:false,msg:"Couldn't save your result \u2014 please try again later."};
 }
 
 // Signing out updates the screen immediately. The server call can be slow or fail (flaky PWA connection),
@@ -1221,9 +1301,28 @@ async function loadPuzzle(){
   }
 }
 
+// Topic library. The database decides what is live (publish/unpublish in admin.html takes effect at once);
+// content/index.json is only a fallback if the database can't be reached.
+let LIBRARY=[],topicView=null,practiceReturn=null;
+async function loadLibrary(){
+  LIBRARY=[];
+  try{
+    if(!sb)throw new Error('no backend');
+    const{data,error}=await sb.rpc('get_library');if(error)throw error;
+    LIBRARY=Array.isArray(data)?data:[];
+  }catch(e){
+    try{
+      const idx=await fetchJSON(CONTENT_BASE+'index.json');const by={};
+      (idx.crosswords||[]).forEach(c=>(c.topics||[]).forEach(sl=>{(by[sl]=by[sl]||[]).push({id:c.id,title:c.title});}));
+      LIBRARY=(idx.topics||[]).map(t=>({slug:t.slug,name:t.name,description:t.description||'',crosswords:by[t.slug]||[]}));
+    }catch(_){}
+  }
+  const seen={};PRACTICE_INDEX=[];
+  LIBRARY.forEach(t=>t.crosswords.forEach(c=>{if(!seen[c.id]&&(!DAILY||c.id!==DAILY.id)){seen[c.id]=1;PRACTICE_INDEX.push(c);}}));
+}
 async function loadPracticeData(){
-  YESTERDAY_ENTRY=null;PRACTICE_INDEX=[];
-  try{const idx=await fetchJSON(CONTENT_BASE+'index.json');PRACTICE_INDEX=(idx.crosswords||[]).filter(c=>!DAILY||c.id!==DAILY.id);}catch(e){}
+  YESTERDAY_ENTRY=null;
+  await loadLibrary();
   if(DAILY&&sb){
     try{
       const ys=ymdMinusOne(DAILY.date);
@@ -1238,6 +1337,99 @@ async function loadPracticeData(){
   const any=!!YESTERDAY_ENTRY||PRACTICE_INDEX.length>0;
   document.getElementById('archive-btn').classList.toggle('hidden',!any);
   const npa=document.getElementById('no-puzzle-archive-btn');if(npa)npa.classList.toggle('hidden',!any);
+  const tb=document.getElementById('topics-btn');if(tb)tb.style.display=LIBRARY.length?'':'none';
+}
+
+// ── TOPICS SCREEN ──
+function openTopics(){topicView=null;document.getElementById('topic-search').value='';renderTopics();showScreen('topics-screen');initIcons();}
+function topicsBack(){if(topicView){topicView=null;renderTopics();return;}if(DAILY&&PUZZLE)showStartScreen();else showNoPuzzle(lastNoPuzzleReason);}
+function openTopic(slug){topicView=slug;renderTopics();}
+function renderTopics(){
+  const list=document.getElementById('topics-list'),search=document.getElementById('topic-search');
+  document.getElementById('topics-msg').textContent='';
+  if(topicView){
+    const t=LIBRARY.find(x=>x.slug===topicView);
+    if(!t){topicView=null;return renderTopics();}
+    document.getElementById('topics-title').textContent=t.name;search.style.display='none';
+    const n=t.crosswords.length;
+    list.innerHTML=(t.description?`<div class="sub-note">${esc(t.description)}</div>`:'')+t.crosswords.map((c,i)=>{
+      const locked=!!DAILY&&c.id===DAILY.id&&!puzzleAlreadyCompleted;
+      const label=n>1?`Crossword ${i+1} of ${n}`:'Crossword';
+      const sub=(c.title&&c.title!==t.name?esc(c.title)+' \u00b7 ':'')+esc(c.id)+(locked?' \u00b7 today\'s daily \u2014 unlocks once you\'ve played it':'');
+      return`<div class="cw-item"><div><div class="c-name">${label}</div><div class="c-sub">${sub}</div></div><button ${locked?'disabled':''} onclick="playFromTopic('${esc(c.id)}')">${locked?'Locked':'Play'}</button></div>`;
+    }).join('');
+  }else{
+    document.getElementById('topics-title').textContent='Topics';search.style.display='';
+    const q=(search.value||'').trim().toLowerCase();
+    const hits=LIBRARY.filter(t=>!q||t.name.toLowerCase().includes(q)||t.crosswords.some(c=>(c.title||'').toLowerCase().includes(q)));
+    list.innerHTML=hits.length?hits.map(t=>`<button class="topic-item" onclick="openTopic('${esc(t.slug)}')"><span class="t-name">${esc(t.name)}</span><span class="t-count">${t.crosswords.length} crossword${t.crosswords.length===1?'':'s'}</span></button>`).join('')
+      :`<div class="topic-empty">${LIBRARY.length?'No topics match your search.':'No topics available yet.'}</div>`;
+  }
+}
+async function playFromTopic(id){
+  const t=LIBRARY.find(x=>x.slug===topicView);const entry=t&&t.crosswords.find(c=>c.id===id);if(!entry)return;
+  if(DAILY&&id===DAILY.id&&!puzzleAlreadyCompleted)return;   // would give away today's daily answers
+  await launchPractice(entry,'Practice \u00b7 '+t.name,'topics');
+}
+
+// ── DAILY ANAGRAM (no account, no timer, no leaderboard; answers stay on the server) ──
+let ANAGRAM=null;
+function anagramState(){try{const x=JSON.parse(localStorage.getItem('tmt_anagram')||'null');return x&&ANAGRAM&&x.date===ANAGRAM.date&&x.id===ANAGRAM.id?x:null;}catch(e){return null;}}
+function saveAnagramState(x){try{localStorage.setItem('tmt_anagram',JSON.stringify(x));}catch(e){}}
+function anagramBack(){if(DAILY&&PUZZLE)showStartScreen();else showNoPuzzle(lastNoPuzzleReason);}
+async function openAnagram(){
+  showScreen('anagram-screen');initIcons();renderAnagram('loading');
+  try{
+    if(!sb)throw new Error('offline');
+    const{data,error}=await sb.rpc('get_todays_anagram');if(error)throw error;
+    const row=Array.isArray(data)?data[0]:data;
+    if(!row){ANAGRAM=null;renderAnagram('none');return;}
+    ANAGRAM={date:row.out_date,id:row.out_id,scrambled:row.out_scrambled,hint:row.out_hint,length:row.out_length};
+    renderAnagram();
+  }catch(e){if(window.Sentry&&e.message!=='offline')Sentry.captureException(e);renderAnagram('error');}
+}
+function renderAnagram(mode){
+  const tiles=document.getElementById('an-tiles'),hint=document.getElementById('an-hint'),ctl=document.getElementById('an-controls'),status=document.getElementById('an-status'),msg=document.getElementById('an-msg');
+  const word=w=>w.split('').map(ch=>`<span class="an-tile">${esc(ch)}</span>`).join('');
+  tiles.classList.remove('done');msg.textContent='';msg.className='an-msg';
+  if(mode==='loading'||mode==='none'||mode==='error'||!ANAGRAM){
+    tiles.innerHTML='';hint.textContent='';ctl.style.display='none';
+    status.textContent=mode==='loading'?'Loading\u2026':mode==='none'?'No anagram is available today. Check back soon.':"Couldn't load today's anagram. Check your connection and try again.";return;
+  }
+  const st=anagramState()||{attempts:0,status:'playing'};status.textContent='';
+  hint.innerHTML=`<b>Hint</b>${esc(ANAGRAM.hint||'A medical term')} \u00b7 ${ANAGRAM.length} letters`;
+  if(st.status==='solved'||st.status==='revealed'){
+    tiles.innerHTML=word(st.answer||'');tiles.classList.add('done');ctl.style.display='none';
+    status.className='an-msg '+(st.status==='solved'?'good':'');
+    status.textContent=st.status==='solved'?`Solved in ${st.attempts} ${st.attempts===1?'try':'tries'}! Come back tomorrow.`:'Answer revealed. Come back tomorrow for a new one.';
+    return;
+  }
+  tiles.innerHTML=word(ANAGRAM.scrambled);ctl.style.display='';
+  const input=document.getElementById('an-input');input.maxLength=ANAGRAM.length;input.value='';
+  msg.textContent=st.attempts?`${st.attempts} ${st.attempts===1?'attempt':'attempts'} so far`:'';
+}
+async function submitAnagram(){
+  if(!ANAGRAM)return;
+  const input=document.getElementById('an-input'),msg=document.getElementById('an-msg');
+  const guess=input.value.trim();if(!guess)return;
+  const st=anagramState()||{date:ANAGRAM.date,id:ANAGRAM.id,attempts:0,status:'playing'};
+  if(st.status!=='playing')return;
+  try{
+    const{data,error}=await sb.rpc('check_todays_anagram',{p_guess:guess});if(error)throw error;
+    st.attempts++;
+    if(data===true){st.status='solved';st.answer=guess.toUpperCase().replace(/[^A-Z]/g,'');saveAnagramState(st);renderAnagram();return;}
+    saveAnagramState(st);input.value='';
+    msg.className='an-msg bad';msg.textContent=`Not quite \u2014 try again (${st.attempts} ${st.attempts===1?'attempt':'attempts'})`;
+  }catch(e){msg.className='an-msg bad';msg.textContent="Couldn't check \u2014 is your connection okay?";}
+}
+function giveUpAnagram(){
+  if(!ANAGRAM)return;
+  showConfirm('Reveal the answer?',"You won't be able to solve today's anagram afterwards.",async()=>{
+    try{
+      const{data,error}=await sb.rpc('reveal_todays_anagram');if(error||!data)throw error||new Error('none');
+      const st=anagramState()||{date:ANAGRAM.date,id:ANAGRAM.id,attempts:0};st.status='revealed';st.answer=data;saveAnagramState(st);renderAnagram();
+    }catch(e){const m=document.getElementById('an-msg');m.className='an-msg bad';m.textContent="Couldn't reveal \u2014 check your connection.";}
+  });
 }
 
 // ── ROLLOVER (a new day starts at midnight in the server's timezone) ──
@@ -1259,22 +1451,28 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkRollo
 // ── PRACTICE MODE (never touches the daily cycle or the leaderboard) ──
 function openArchiveModal(){document.getElementById('archive-modal').classList.add('open');}
 function closeArchiveModal(e){if(!e||e.target===document.getElementById('archive-modal'))document.getElementById('archive-modal').classList.remove('open');}
+async function launchPractice(entry,label,returnTo){
+  let puzzleData;
+  try{puzzleData=await fetchCrossword(entry.id);}
+  catch(e){const m=document.getElementById('topics-msg');if(m)m.textContent="Couldn't load that crossword. Check your connection and try again.";return false;}
+  _todayPuzzleBackup=PUZZLE;PUZZLE=puzzleData;archiveMode=true;practiceReturn=returnTo||null;
+  document.getElementById('game-screen').setAttribute('data-archive','true');
+  document.querySelector('.archive-badge').textContent=label;
+  showScreen('game-screen');initGame();return true;
+}
 async function startArchiveGame(type){
   closeArchiveModal();
   let entry=null;
   if(type==='yesterday')entry=YESTERDAY_ENTRY;
   else if(type==='random'&&PRACTICE_INDEX.length>0)entry=PRACTICE_INDEX[Math.floor(Math.random()*PRACTICE_INDEX.length)];
   if(!entry)return;
-  let puzzleData;try{puzzleData=await fetchCrossword(entry.id);}catch(e){return;}
-  _todayPuzzleBackup=PUZZLE;PUZZLE=puzzleData;archiveMode=true;
-  document.getElementById('game-screen').setAttribute('data-archive','true');
-  document.querySelector('.archive-badge').textContent=type==='random'?'Practice Puzzle':'Yesterday\'s Puzzle';
-  showScreen('game-screen');initGame();
+  await launchPractice(entry,type==='random'?'Practice Puzzle':'Yesterday\'s Puzzle','start');
 }
 function exitArchiveMode(){
   archiveMode=false;document.getElementById('game-screen').removeAttribute('data-archive');
   clearInterval(timerInterval);timerInterval=null;PUZZLE=_todayPuzzleBackup;
   document.getElementById('success-overlay').classList.remove('open');
+  if(practiceReturn==='topics'){practiceReturn=null;renderTopics();showScreen('topics-screen');initIcons();return;}
   if(rolloverDue()){loadPuzzle();return;}
   if(PUZZLE&&DAILY){showStartScreen();}else{showNoPuzzle(lastNoPuzzleReason);}
 }
@@ -1335,7 +1533,11 @@ function loadProgress(){
 }
 
 // ── NAVIGATION ──
-function startGame(){archiveMode=false;document.getElementById('game-screen').removeAttribute('data-archive');showScreen('game-screen');initGame();}
+function startGame(){
+  archiveMode=false;document.getElementById('game-screen').removeAttribute('data-archive');showScreen('game-screen');initGame();
+  // Tell the server a signed-in player has started today's puzzle (used to sanity-check the finish time).
+  if(currentUser&&sb&&!puzzleAlreadyCompleted)sb.rpc('start_daily_attempt').then(()=>{},()=>{});
+}
 function goToStart(){
   if(archiveMode){exitArchiveMode();return;}
   if(started)saveProgress();
@@ -1487,8 +1689,8 @@ function checkCompletion(){
     showSuccess();return;
   }
   showSuccess();
-  saveCompletion(seconds,usedReveal).then(async ok=>{
-    if(!ok){document.getElementById('final-rank').textContent="Couldn't save your result \u2014 check your connection.";return;}
+  saveCompletion(seconds,usedReveal).then(async res=>{
+    if(!res.ok){document.getElementById('final-rank').textContent=res.msg;return;}
     const rows=await fetchLeaderboard();
     const visibleRows=rows.filter(r=>{const prof=Array.isArray(r.profiles)?r.profiles[0]:r.profiles;return prof?.show_on_leaderboard!==false;});
     const myVisibleRank=visibleRows.findIndex(r=>r.user_id===currentUser?.id)+1;

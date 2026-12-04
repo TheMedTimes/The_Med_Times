@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin — TheMedTimes Crossword</title>
+<style>
+:root{--bg:#faf8f5;--surface:#fff;--text:#1a1a1a;--muted:#6b6b6b;--border:#e3ded6;--accent:#c4501a;--ok:#2e7d32;--bad:#c62828;--warn:#b26a00;color-scheme:light dark;}
+@media (prefers-color-scheme:dark){:root{--bg:#171513;--surface:#211e1b;--text:#f1ede7;--muted:#a29b92;--border:#3a3530;--accent:#e8743c;--ok:#66bb6a;--bad:#ef5350;--warn:#ffb74d;}}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text)}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid var(--border);background:var(--surface);position:sticky;top:0;z-index:5;flex-wrap:wrap}
+header h1{font-size:17px;margin:0}header .who{font-size:13px;color:var(--muted)}
+nav{display:flex;gap:4px;padding:10px 16px 0;flex-wrap:wrap;max-width:1100px;margin:0 auto}
+nav button{background:none;border:1px solid var(--border);border-bottom:none;border-radius:10px 10px 0 0;padding:8px 14px;font:inherit;color:var(--muted);cursor:pointer}
+nav button.on{background:var(--surface);color:var(--text);font-weight:600}
+main{padding:0 16px 16px;max-width:1100px;margin:0 auto}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:16px}
+h2{font-size:16px;margin:0 0 10px}p.note{color:var(--muted);font-size:13px;margin:4px 0 12px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted)}
+.scroll{overflow-x:auto}
+button.btn,select,input,textarea{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:7px 10px}
+button.btn{cursor:pointer;background:var(--accent);color:#fff;border-color:var(--accent);font-weight:600}
+button.btn.sec{background:none;color:var(--text);border-color:var(--border);font-weight:500}button.btn:disabled{opacity:.5;cursor:not-allowed}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid var(--border)}
+.pill.published{color:var(--ok);border-color:var(--ok)}.pill.draft{color:var(--warn);border-color:var(--warn)}.pill.unpublished,.pill.archived{color:var(--muted)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}.msg{font-size:14px;margin:8px 0}.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+.topics-chk{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:4px;max-height:50vh;overflow:auto;margin:10px 0}
+dialog{border:1px solid var(--border);border-radius:14px;background:var(--surface);color:var(--text);max-width:640px;width:92vw}
+dialog::backdrop{background:rgba(0,0,0,.5)}code{background:var(--bg);padding:1px 5px;border-radius:5px;font-size:13px}
+.small{font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header><h1>TheMedTimes Crossword — Admin</h1><div class="who" id="who"></div></header>
+<main id="app"><div class="card">Loading…</div></main>
+<dialog id="dlg"><div id="dlg-body"></div></dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL='https://ojxzzfjapjwpxitnruqa.supabase.co';
+const SUPABASE_ANON='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9qeHp6ZmphcGp3cHhpdG5ydXFhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzMxNDQ5MDksImV4cCI6MjA4ODcyMDkwOX0.yTq0aXLd6L8Grjsc4IWAbJ3TTnIGOnJdM3ciFz7JJe4';
+const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON);
+const $=id=>document.getElementById(id);
+const esc=x=>String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let user=null,TAB='crosswords',CW=[],TOPICS=[],AN=[],FILTER={q:'',status:''};
+const STATUSES=['draft','published','unpublished','archived'];
+
+async function rpc(name,args){const{data,error}=await sb.rpc(name,args||{});if(error)throw new Error(error.message||'Request failed');return data;}
+function say(id,text,cls){const el=$(id);if(el){el.textContent=text;el.className='msg '+(cls||'');}}
+
+// ───────────── gate: must be signed in AND an admin (the database enforces this again on every call) ─────────────
+async function init(){
+  const{data}=await sb.auth.getSession();user=data.session?data.session.user:null;
+  if(!init.bound){init.bound=true;sb.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT'||ev==='SIGNED_IN')setTimeout(init,0);});}
+  if(!user)return showLogin();
+  $('who').innerHTML=esc(user.email||'')+' · <a href="#" onclick="signOut();return false">Sign out</a>';
+  let admin=false;try{admin=await rpc('is_admin')===true;}catch(e){}
+  if(!admin)return $('app').innerHTML='<div class="card" style="margin-top:16px"><h2>Not authorized</h2><p class="note">This account is not an administrator. To add one, see docs/ADMIN.md.</p></div>';
+  if(!$('tab'))renderShell();
+  loadTab();
+}
+function showLogin(){
+  $('who').textContent='';
+  $('app').innerHTML=`<div class="card" style="max-width:380px;margin:40px auto"><h2>Administrator sign-in</h2>
+  <div class="row"><input id="em" type="email" placeholder="Email" autocomplete="email" style="flex:1"></div>
+  <div class="row"><input id="pw" type="password" placeholder="Password" autocomplete="current-password" style="flex:1" onkeydown="if(event.key==='Enter')login()"></div>
+  <div class="row"><button class="btn" onclick="login()">Sign in</button><button class="btn sec" onclick="google()">Google</button></div><div id="lmsg" class="msg"></div></div>`;
+}
+async function login(){const{error}=await sb.auth.signInWithPassword({email:$('em').value.trim(),password:$('pw').value});if(error)say('lmsg','Email or password is incorrect.','bad');}
+async function google(){await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});}
+async function signOut(){await sb.auth.signOut({scope:'local'});init();}
+
+function renderShell(){
+  const tabs=[['crosswords','Crosswords'],['sync','Sync from GitHub'],['topics','Topics'],['anagrams','Anagrams'],['daily','Daily history'],['audit','Audit log'],['help','Help']];
+  $('app').innerHTML=`<nav>${tabs.map(([k,l])=>`<button data-t="${k}" onclick="setTab('${k}')">${l}</button>`).join('')}</nav><div id="tab"></div>`;
+}
+function setTab(t){TAB=t;loadTab();}
+async function loadTab(){
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===TAB));
+  $('tab').innerHTML='<div class="card">Loading…</div>';
+  try{await ({crosswords:tabCrosswords,sync:tabSync,topics:tabTopics,anagrams:tabAnagrams,daily:tabDaily,audit:tabAudit,help:tabHelp})[TAB]();}
+  catch(e){$('tab').innerHTML=`<div class="card"><div class="msg bad">${esc(e.message)}</div></div>`;}
+}
+
+// ───────────── Crosswords ─────────────
+async function tabCrosswords(){
+  [CW,TOPICS]=await Promise.all([rpc('admin_list_crosswords'),rpc('admin_list_topics')]);
+  drawCrosswords();
+}
+function drawCrosswords(){
+  const q=FILTER.q.toLowerCase();
+  const rows=CW.filter(c=>(!FILTER.status||c.status===FILTER.status)&&(!q||(c.id+' '+c.title+' '+c.topics.join(' ')).toLowerCase().includes(q)));
+  const counts=STATUSES.map(s=>`${s}: ${CW.filter(c=>c.status===s).length}`).join(' · ');
+  $('tab').innerHTML=`<div class="card"><h2>Crosswords (${CW.length})</h2><p class="note">${counts}. Only <b>published</b> crosswords appear in the topic library and the daily pool. Changing a status never alters a day that was already selected.</p>
+  <div class="row"><input id="q" placeholder="Search id, title or topic" value="${esc(FILTER.q)}" oninput="FILTER.q=this.value;drawCrosswords();var e=document.getElementById('q');e.focus();e.setSelectionRange(e.value.length,e.value.length)" style="flex:1;min-width:200px">
+  <select onchange="FILTER.status=this.value;drawCrosswords()"><option value="">All statuses</option>${STATUSES.map(s=>`<option ${FILTER.status===s?'selected':''}>${s}</option>`).join('')}</select></div>
+  <div id="cwmsg" class="msg"></div><div class="scroll"><table><tr><th>ID</th><th>Title</th><th>Status</th><th>Topics</th><th>Used as daily</th><th></th></tr>
+  ${rows.map(c=>`<tr><td><code>${esc(c.id)}</code></td><td>${esc(c.title)}${c.has_solution?'':' <span class="pill draft">no answer key</span>'}</td>
+  <td><span class="pill ${esc(c.status)}">${esc(c.status)}</span></td><td class="small">${c.topics.map(esc).join(', ')||'<i>none</i>'}</td>
+  <td class="small">${c.times_used?c.times_used+'× · last '+esc(c.last_used):'never'}</td>
+  <td><select id="st-${esc(c.id)}">${STATUSES.map(s=>`<option ${s===c.status?'selected':''}>${s}</option>`).join('')}</select>
+  <button class="btn sec" onclick="applyStatus('${esc(c.id)}')">Apply</button> <button class="btn sec" onclick="editTopics('${esc(c.id)}')">Topics</button></td></tr>`).join('')||'<tr><td colspan="6">Nothing matches.</td></tr>'}
+  </table></div></div>`;
+}
+async function applyStatus(id){
+  const to=$('st-'+id).value,c=CW.find(x=>x.id===id);if(to===c.status)return;
+  if(!confirm(`Change ${id} from ${c.status} to ${to}?`))return;
+  try{await rpc('admin_set_crossword_status',{p_id:id,p_status:to});c.status=to;drawCrosswords();say('cwmsg',`${id} is now ${to}.`,'ok');}
+  catch(e){say('cwmsg',e.message,'bad');}
+}
+function editTopics(id){
+  const c=CW.find(x=>x.id===id);
+  $('dlg-body').innerHTML=`<h2>Topics for ${esc(id)}</h2><p class="note">${esc(c.title)}. A crossword can belong to several topics; a published one needs at least one.</p>
+  <div class="topics-chk">${TOPICS.map(t=>`<label><input type="checkbox" value="${esc(t.slug)}" ${c.topics.includes(t.slug)?'checked':''}> ${esc(t.name)}</label>`).join('')}</div>
+  <div class="row"><button class="btn" onclick="saveTopics('${esc(id)}')">Save</button><button class="btn sec" onclick="$('dlg').close()">Cancel</button></div><div id="dmsg" class="msg"></div>`;
+  $('dlg').showModal();
+}
+async function saveTopics(id){
+  const slugs=[...document.querySelectorAll('#dlg-body input:checked')].map(i=>i.value);
+  try{await rpc('admin_set_crossword_topics',{p_id:id,p_slugs:slugs});CW.find(x=>x.id===id).topics=slugs;$('dlg').close();drawCrosswords();say('cwmsg','Topics saved for '+id,'ok');}
+  catch(e){say('dmsg',e.message,'bad');}
+}
+
+// ───────────── Sync from GitHub ─────────────
+async function getJSON(path){const r=await fetch(path+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(`Could not load ${path} (HTTP ${r.status}). Has your latest commit finished deploying?`);return r.json();}
+let SYNC=null;
+async function tabSync(){
+  $('tab').innerHTML=`<div class="card"><h2>Sync crosswords from GitHub</h2>
+  <p class="note"><b>How this works:</b> the files in <code>content/crosswords/</code> on GitHub are the source of truth for grids and clues. This button compares them with the live database. New files are imported as <b>drafts</b> (never live). Changed files are <b>not applied</b> unless you approve them one by one, and a puzzle that has already been a Daily Crossword is frozen. You then publish from the Crosswords tab.</p>
+  <div class="row"><button class="btn" id="chk" onclick="syncCheck()">Check for new content</button></div><div id="smsg" class="msg"></div><div id="sbody"></div></div>`;
+}
+async function syncCheck(){
+  $('chk').disabled=true;say('smsg','Checking…');
+  try{
+    const[man,top,db]=await Promise.all([getJSON('content/manifest.json'),getJSON('content/topics.json'),rpc('admin_list_crosswords')]);
+    const byId=Object.fromEntries(db.map(c=>[c.id,c]));
+    SYNC={man,top,fresh:[],changed:[],same:0,missing:db.filter(c=>!man.crosswords.some(m=>m.id===c.id))};
+    for(const m of man.crosswords){const d=byId[m.id];if(!d)SYNC.fresh.push(m);else if(d.content_hash!==m.content_hash)SYNC.changed.push({m,d});else SYNC.same++;}
+    drawSync();say('smsg','Checked at '+new Date().toLocaleTimeString());
+  }catch(e){say('smsg',e.message,'bad');}
+  $('chk').disabled=false;
+}
+function drawSync(){
+  const s=SYNC;
+  $('sbody').innerHTML=`<p>${s.same} unchanged · <b>${s.fresh.length} new</b> · <b>${s.changed.length} changed</b> · ${s.missing.length} in the database but not in GitHub</p>
+  ${s.fresh.length?`<h2>New files</h2><div class="scroll"><table><tr><th>ID</th><th>Title</th><th>Topics</th><th>Status in file</th></tr>${s.fresh.map(m=>`<tr><td><code>${esc(m.id)}</code></td><td>${esc(m.title)}</td><td class="small">${m.topics.map(esc).join(', ')}</td><td class="small">${esc(m.status)} → will import as draft</td></tr>`).join('')}</table></div>
+  <div class="row" style="margin-top:10px"><button class="btn" onclick="importNew()">Import ${s.fresh.length} new as drafts</button></div>`:''}
+  ${s.changed.length?`<h2>Changed files</h2><p class="note">The file on GitHub differs from the database copy.</p><div class="scroll"><table><tr><th>ID</th><th>Title</th><th>State</th><th></th></tr>${s.changed.map(({m,d})=>`<tr><td><code>${esc(m.id)}</code></td><td>${esc(m.title)}</td>
+  <td class="small">${d.times_used?'<b>Frozen</b> — already used as a Daily Crossword. Add the new version under a new id instead.':'Not yet used as a daily puzzle ('+esc(d.status)+')'}</td><td>${d.times_used?'':`<button class="btn sec" onclick="applyChanged('${esc(m.id)}')">Apply update</button>`}</td></tr>`).join('')}</table></div>`:''}
+  ${s.missing.length?`<p class="small">Not in GitHub (left untouched): ${s.missing.map(c=>esc(c.id)).join(', ')}</p>`:''}
+  <div id="sres"></div>`;
+}
+async function buildItem(m){
+  const f=await getJSON(m.path);
+  return{id:f.id,title:f.title,size:f.size,topics:f.topics||[],solution:f.solution.map(r=>r.join('')),content_hash:m.content_hash};
+}
+async function importItems(ms,allow){
+  const out=[];
+  await rpc('admin_import_topics',{p_topics:SYNC.top.topics});   // new topics first (existing ones are never renamed)
+  for(let i=0;i<ms.length;i+=10){
+    const items=[];for(const m of ms.slice(i,i+10))items.push(await buildItem(m));
+    out.push(...await rpc('admin_import_crosswords',{p_items:items,p_allow_update:!!allow}));
+  }
+  return out;
+}
+function showResults(res){
+  $('sres').innerHTML=`<h2>Result</h2><div class="scroll"><table><tr><th>ID</th><th>Outcome</th></tr>${res.map(r=>`<tr><td><code>${esc(r.id)}</code></td><td class="${r.result==='invalid'||r.result.startsWith('blocked')?'msg bad':'msg ok'}">${esc(r.result)}${r.detail?' — '+esc(r.detail):''}</td></tr>`).join('')}</table></div>
+  <p class="note">Imported items are drafts. Open the Crosswords tab to publish them.</p>`;
+}
+async function importNew(){try{say('smsg','Importing…');showResults(await importItems(SYNC.fresh,false));say('smsg','Done.','ok');}catch(e){say('smsg',e.message,'bad');}}
+async function applyChanged(id){
+  if(!confirm('Apply the GitHub version of '+id+' to the database? This replaces its grid/answer key.'))return;
+  try{showResults(await importItems(SYNC.changed.filter(x=>x.m.id===id).map(x=>x.m),true));say('smsg','Done.','ok');}catch(e){say('smsg',e.message,'bad');}
+}
+
+// ───────────── Topics ─────────────
+async function tabTopics(){
+  TOPICS=await rpc('admin_list_topics');
+  $('tab').innerHTML=`<div class="card"><h2>Topics (${TOPICS.length})</h2><p class="note">A topic can hold several crosswords. Hidden topics are not shown in the library.</p>
+  <div class="row"><input id="ts" placeholder="slug (e.g. cardiac-pharmacology)"><input id="tn" placeholder="Name" style="flex:1"><select id="tv"><option>public</option><option>hidden</option></select><button class="btn" onclick="saveTopic()">Add / update</button></div>
+  <div id="tmsg" class="msg"></div><div class="scroll"><table><tr><th>Name</th><th>Slug</th><th>Visibility</th><th>Crosswords</th><th></th></tr>
+  ${TOPICS.map(t=>`<tr><td>${esc(t.name)}</td><td><code>${esc(t.slug)}</code></td><td>${esc(t.visibility)}</td><td>${t.crossword_count}</td><td><button class="btn sec" onclick="fillTopic('${esc(t.slug)}')">Edit</button></td></tr>`).join('')}</table></div></div>`;
+}
+function fillTopic(slug){const t=TOPICS.find(x=>x.slug===slug);$('ts').value=t.slug;$('tn').value=t.name;$('tv').value=t.visibility;}
+async function saveTopic(){try{await rpc('admin_upsert_topic',{p_slug:$('ts').value.trim(),p_name:$('tn').value,p_description:'',p_visibility:$('tv').value});await tabTopics();say('tmsg','Saved.','ok');}catch(e){say('tmsg',e.message,'bad');}}
+
+// ───────────── Anagrams ─────────────
+async function tabAnagrams(){
+  AN=await rpc('admin_list_anagrams');
+  $('tab').innerHTML=`<div class="card"><h2>Daily anagrams (${AN.length})</h2><p class="note">Source file: <code>content/anagrams.json</code>. Same rules as crosswords: new items import as drafts, existing ones are never overwritten, publish to make an item eligible. Anagrams have their own non-repeating cycle.</p>
+  <div class="row"><button class="btn" onclick="syncAnagrams()">Import new from GitHub</button></div><div id="amsg" class="msg"></div>
+  <div class="scroll"><table><tr><th>ID</th><th>Answer</th><th>Hint</th><th>Status</th><th>Used</th><th></th></tr>${AN.map(a=>`<tr><td><code>${esc(a.id)}</code></td><td>${esc(a.answer)} <span class="small">(${esc(a.scrambled)})</span></td><td class="small">${esc(a.hint)}</td>
+  <td><span class="pill ${esc(a.status)}">${esc(a.status)}</span></td><td class="small">${a.times_used?a.times_used+'× · '+esc(a.last_used):'never'}</td>
+  <td><select id="an-${esc(a.id)}">${STATUSES.map(s=>`<option ${s===a.status?'selected':''}>${s}</option>`).join('')}</select> <button class="btn sec" onclick="applyAnStatus('${esc(a.id)}')">Apply</button></td></tr>`).join('')}</table></div></div>`;
+}
+async function applyAnStatus(id){try{await rpc('admin_set_anagram_status',{p_id:id,p_status:$('an-'+id).value});await tabAnagrams();say('amsg',id+' updated.','ok');}catch(e){say('amsg',e.message,'bad');}}
+async function syncAnagrams(){
+  try{const f=await getJSON('content/anagrams.json');const res=await rpc('admin_import_anagrams',{p_items:f.anagrams});await tabAnagrams();
+    const c=k=>res.filter(r=>r.result===k).length;say('amsg',`${c('added_as_draft')} added as drafts · ${c('unchanged')} unchanged · ${c('invalid')} invalid · ${c('changed_not_applied')} changed in file (not applied)`,c('invalid')?'bad':'ok');}
+  catch(e){say('amsg',e.message,'bad');}
+}
+
+// ───────────── Daily history / audit / help ─────────────
+async function tabDaily(){
+  const h=await rpc('admin_daily_history',{p_limit:90});
+  $('tab').innerHTML=`<div class="card"><h2>Daily Crossword history</h2><p class="note">Cycle 0 = history from before the migration. Practice play never appears here.</p><div class="scroll"><table><tr><th>Date</th><th>Crossword</th><th>Cycle</th><th>Source</th></tr>${h.map(r=>`<tr><td>${esc(r.date)}</td><td><code>${esc(r.crossword_id)}</code> ${esc(r.title)}</td><td>${r.cycle}</td><td class="small">${esc(r.source)}</td></tr>`).join('')}</table></div></div>`;
+}
+async function tabAudit(){
+  const a=await rpc('admin_get_audit_log',{p_limit:200});
+  $('tab').innerHTML=`<div class="card"><h2>Audit log</h2><div class="scroll"><table><tr><th>When</th><th>Who</th><th>Action</th><th>Target</th><th>Details</th></tr>${a.map(r=>`<tr><td class="small">${esc(new Date(r.at).toLocaleString())}</td><td class="small">${esc(r.admin)}</td><td>${esc(r.action)}</td><td><code>${esc(r.target||'')}</code></td><td class="small">${esc(r.details?JSON.stringify(r.details).slice(0,160):'')}</td></tr>`).join('')||'<tr><td colspan="5">Nothing yet.</td></tr>'}</table></div></div>`;
+}
+async function tabHelp(){
+  $('tab').innerHTML=`<div class="card"><h2>The publishing workflow</h2><ol>
+  <li>Add or edit crossword files in GitHub under <code>content/crosswords/</code> (see docs/CONTENT_FORMAT.md) and commit to <code>main</code>.</li>
+  <li>GitHub checks every file. If something is malformed the check fails and tells you exactly what is wrong; nothing is published.</li>
+  <li>Once the site has redeployed (a minute or two), open <b>Sync from GitHub</b> and press <b>Check for new content</b>.</li>
+  <li><b>Import</b> the new files. They arrive as <b>drafts</b> and are invisible to players.</li>
+  <li>On the <b>Crosswords</b> tab, check the topics and press <b>Apply</b> with status <b>published</b>. The crossword is then in the topic library and eligible for future daily picks.</li></ol>
+  <h2>Rules that protect your data</h2><ul><li>Sync never changes a status and never deletes anything.</li><li>A changed file is only applied when you approve it; a puzzle that has already been a Daily Crossword is frozen.</li><li>Publishing or unpublishing never alters a day that was already selected, or any leaderboard result.</li><li>Every change is recorded in the Audit log.</li></ul>
+  <h2>Adding another administrator</h2><p>In the Supabase SQL editor: <code>insert into public.user_roles (user_id, role) select id, 'admin' from auth.users where email = 'person@example.com';</code></p></div>`;
+}
+init();
+</script>
+</body>
+</html>

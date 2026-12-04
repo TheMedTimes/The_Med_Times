@@ -1,4 +1,4 @@
-const CACHE_NAME = 'themedtimes-v26';
+const CACHE_NAME = 'themedtimes-v27';
 
 // App shell — always cached locally
 const ASSETS = [
@@ -46,6 +46,9 @@ self.addEventListener('message', event => {
 
 self.addEventListener('fetch', event => {
   const url = new URL(event.request.url);
+
+  // The admin dashboard is never cached: it must always be the current version.
+  if (url.pathname.endsWith('/admin.html')) return;
 
   // Crossword content (and the legacy puzzles/ folder) — always fetch fresh, fall back to cache if offline
   if (url.pathname.includes('/content/') || url.pathname.includes('/puzzles/')) {

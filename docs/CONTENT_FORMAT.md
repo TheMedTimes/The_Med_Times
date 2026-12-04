@@ -31,14 +31,21 @@ Dates are never used as identity.
 
 **To add a new topic**, add `{"slug": "cardiovascular-pharmacology", "name": "Cardiovascular Pharmacology", "description": "", "visibility": "public"}` to `content/topics.json`.
 
-## Adding a crossword (current workflow)
-1. Copy an existing file, rename it to the next id, change the content.
-2. `python3 tools/content.py check` — fix every `ERROR` it lists (or push and let GitHub's check do it; a failing check stops the publish).
-3. Commit to `main`. GitHub regenerates `content/index.json` (the website's practice list) and `supabase/002_seed_content.sql`.
-4. Run the new `002_seed_content.sql` in the Supabase SQL editor. The new crossword joins the library and the remaining daily pool.
+## Adding a crossword
+1. Copy an existing file, rename it to the next id (`python3 tools/content.py next-id`), change the content.
+2. Optionally check locally: `python3 tools/content.py check`. GitHub runs the same check on every commit.
+3. Commit to `main`. GitHub rebuilds `content/index.json` and `content/manifest.json`.
+4. In the admin dashboard: **Sync from GitHub → Import → Publish** (see `docs/ADMIN.md`).
 
 Errors are reported for: malformed JSON, bad grid cells, clues that don't line up with the grid, unclued or duplicated
 words, wrong numbering, unknown topics, id/file-name mismatch, duplicate ids, and identical duplicate puzzles.
 Problems in a `draft` are shown as warnings so unfinished work never blocks a deploy.
+
+## Anagrams: `content/anagrams.json`
+```json
+{"id": "an-0041", "answer": "ANEURYSM", "scrambled": "MYSANURE", "hint": "Localized dilation of a blood vessel", "status": "published"}
+```
+`answer`: 3-20 capital letters, no spaces. `scrambled`: the same letters in a different order. Each answer may appear once.
+Import and publish them from the dashboard's **Anagrams** tab.
 
 See `content/MIGRATION_REPORT.md` for exactly what was changed during the migration.

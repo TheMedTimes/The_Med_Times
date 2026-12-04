@@ -1,0 +1,556 @@
+{
+ "schema_version": 1,
+ "generated_by": "tools/content.py build-index (do not edit by hand)",
+ "crosswords": [
+  {
+   "id": "cw-0001",
+   "title": "Intestinal Helminthic Infections",
+   "status": "published",
+   "topics": [
+    "intestinal-helminthic-infections"
+   ],
+   "size": 15,
+   "content_hash": "07eba6304e67412b847596f1578138844db0f648c370d9f11e16b2ff16ef08ef",
+   "path": "content/crosswords/cw-0001.json"
+  },
+  {
+   "id": "cw-0002",
+   "title": "Cardiovascular Pathology",
+   "status": "draft",
+   "topics": [
+    "cardiovascular-pathology"
+   ],
+   "size": 15,
+   "content_hash": "5dff1b67c1eee69f599cc7d66b33349796a1494a45dd54357ce1da907c82868c",
+   "path": "content/crosswords/cw-0002.json"
+  },
+  {
+   "id": "cw-0003",
+   "title": "Hematinics",
+   "status": "published",
+   "topics": [
+    "hematinics"
+   ],
+   "size": 15,
+   "content_hash": "76d4ab4400dc4184e15aea4507ae5ba0abeb96e77e97736b59c9df1def6e3007",
+   "path": "content/crosswords/cw-0003.json"
+  },
+  {
+   "id": "cw-0004",
+   "title": "Haematology",
+   "status": "published",
+   "topics": [
+    "haematology"
+   ],
+   "size": 15,
+   "content_hash": "4b8547b260b8308cf8222edea001561643941bb5abe73397bd180c5145cc4231",
+   "path": "content/crosswords/cw-0004.json"
+  },
+  {
+   "id": "cw-0005",
+   "title": "Bacterial Pharyngitis",
+   "status": "published",
+   "topics": [
+    "bacterial-pharyngitis"
+   ],
+   "size": 15,
+   "content_hash": "0e95c6ade7b809ce2d05abc001f7e1c8f3f7b42c19048d82d615d306b380cb0a",
+   "path": "content/crosswords/cw-0005.json"
+  },
+  {
+   "id": "cw-0006",
+   "title": "Respiratory System Pharmacology",
+   "status": "published",
+   "topics": [
+    "respiratory-system-pharmacology"
+   ],
+   "size": 15,
+   "content_hash": "3350a15cc2246ba7c4961ed45d076597676f930ad7d11e9ed2add0c99f15fdd3",
+   "path": "content/crosswords/cw-0006.json"
+  },
+  {
+   "id": "cw-0007",
+   "title": "Pneumonia (Patho and Micro)",
+   "status": "published",
+   "topics": [
+    "pneumonia-patho-and-micro"
+   ],
+   "size": 15,
+   "content_hash": "c3ef62acc208548a53ec78b0401a06d9c6fc888c41b8a3a2c16d2acbc412914a",
+   "path": "content/crosswords/cw-0007.json"
+  },
+  {
+   "id": "cw-0008",
+   "title": "Bloodstream and Cardiovascular System Infections",
+   "status": "published",
+   "topics": [
+    "bloodstream-and-cardiovascular-system-infections"
+   ],
+   "size": 15,
+   "content_hash": "809b51fe40a9d46d77d39eb71a819b1ecb81274cc9323c39913213b8de94f158",
+   "path": "content/crosswords/cw-0008.json"
+  },
+  {
+   "id": "cw-0009",
+   "title": "GIT Pharmacology",
+   "status": "published",
+   "topics": [
+    "git-pharmacology"
+   ],
+   "size": 15,
+   "content_hash": "574161fa90fd843ee3df431535dab4ee93ac77d0429b1ee42e07bcf1432fb9f5",
+   "path": "content/crosswords/cw-0009.json"
+  },
+  {
+   "id": "cw-0010",
+   "title": "Microbiology of Tuberculosis",
+   "status": "published",
+   "topics": [
+    "microbiology-of-tuberculosis"
+   ],
+   "size": 15,
+   "content_hash": "6a29e9abd759e568b754eef3e4ea57b319e46ffc8380bcb4f840dcef83e6bf63",
+   "path": "content/crosswords/cw-0010.json"
+  },
+  {
+   "id": "cw-0011",
+   "title": "Disorders of Leucocytes and Lymphoreticular Tissues",
+   "status": "published",
+   "topics": [
+    "disorders-of-leucocytes-and-lymphoreticular-tissues"
+   ],
+   "size": 15,
+   "content_hash": "f461000f6f55faa08570074651dc9bea816db8d706df0b66512ff3c8769a2d63",
+   "path": "content/crosswords/cw-0011.json"
+  },
+  {
+   "id": "cw-0012",
+   "title": "Insulin and Oral Antidiabetic Drugs",
+   "status": "published",
+   "topics": [
+    "insulin-and-oral-antidiabetic-drugs"
+   ],
+   "size": 15,
+   "content_hash": "916c86ccb80c1f51486893b08ffde2307e06a1e565d07516effd4bb50b51046b",
+   "path": "content/crosswords/cw-0012.json"
+  },
+  {
+   "id": "cw-0013",
+   "title": "Opioid Agonists and Antagonists",
+   "status": "published",
+   "topics": [
+    "opioid-agonists-and-antagonists"
+   ],
+   "size": 15,
+   "content_hash": "1a999c219e9a2c4862be422c6e8fa6cc2212e5d1f29e0384e3a508f072709767",
+   "path": "content/crosswords/cw-0013.json"
+  },
+  {
+   "id": "cw-0014",
+   "title": "RS Pathology",
+   "status": "published",
+   "topics": [
+    "rs-pathology"
+   ],
+   "size": 15,
+   "content_hash": "e2d54c2f7368ef210d5510a6178941a94724e04df226449b6763f29865b7c272",
+   "path": "content/crosswords/cw-0014.json"
+  },
+  {
+   "id": "cw-0015",
+   "title": "Drugs used in Peptic Ulcer and GERD",
+   "status": "published",
+   "topics": [
+    "drugs-used-in-peptic-ulcer-and-gerd"
+   ],
+   "size": 15,
+   "content_hash": "2dcd45da700c4a16eac7d01f037d0e991b380517dc176a58393084df23f7fa59",
+   "path": "content/crosswords/cw-0015.json"
+  },
+  {
+   "id": "cw-0016",
+   "title": "Emetics, Antiemetics and Prokinetic Agents",
+   "status": "published",
+   "topics": [
+    "emetics-antiemetics-and-prokinetic-agents"
+   ],
+   "size": 15,
+   "content_hash": "6d3e72f60c209ca8f185bf96a8958ef53d0aa85bdcd9ec5f5c2c9a21d6816827",
+   "path": "content/crosswords/cw-0016.json"
+  },
+  {
+   "id": "cw-0017",
+   "title": "Drugs for Constipation, Diarrhea, IBS, Inflammatory Bowel Disorders, Biliary and Pancreatic Diseases",
+   "status": "published",
+   "topics": [
+    "drugs-for-constipation-diarrhea-ibs-inflammatory-bowel-disorders-biliary-and-pancreatic-diseases"
+   ],
+   "size": 15,
+   "content_hash": "bb8e3b3666c167dbe9152c3a053b6842efdfabf397cf69437be36ae0bcf7399a",
+   "path": "content/crosswords/cw-0017.json"
+  },
+  {
+   "id": "cw-0018",
+   "title": "Viral Meningitis and Myelitis",
+   "status": "published",
+   "topics": [
+    "viral-meningitis-and-myelitis"
+   ],
+   "size": 15,
+   "content_hash": "1f7100bd957fa6d0080ca699169e46f436e3f652c1aae97383f3119c8a8587f3",
+   "path": "content/crosswords/cw-0018.json"
+  },
+  {
+   "id": "cw-0019",
+   "title": "Liver Failure",
+   "status": "published",
+   "topics": [
+    "liver-failure"
+   ],
+   "size": 15,
+   "content_hash": "6b09d1f4f88077eecbb1309c07ff70423cac6c0383ff6b7bebb5ca59239a3027",
+   "path": "content/crosswords/cw-0019.json"
+  },
+  {
+   "id": "cw-0020",
+   "title": "Viral Hepatitis",
+   "status": "published",
+   "topics": [
+    "viral-hepatitis"
+   ],
+   "size": 15,
+   "content_hash": "61507ecbb3ca15595e5f79fb33fb6a834b6803c13a22964c7d155a3a743202cf",
+   "path": "content/crosswords/cw-0020.json"
+  },
+  {
+   "id": "cw-0021",
+   "title": "GIT Pharmacology",
+   "status": "published",
+   "topics": [
+    "git-pharmacology"
+   ],
+   "size": 15,
+   "content_hash": "692c8acfe47c4c9602a0176fca1105760213cf78acbeeea6b74e9e0c9d12a9f4",
+   "path": "content/crosswords/cw-0021.json"
+  },
+  {
+   "id": "cw-0022",
+   "title": "Viral Encephalitis and Encephalopathy",
+   "status": "published",
+   "topics": [
+    "viral-encephalitis-and-encephalopathy"
+   ],
+   "size": 15,
+   "content_hash": "6e0e90fc1e00885f16c94e8c7587792a286fb0468f2d967b334886013051f3ab",
+   "path": "content/crosswords/cw-0022.json"
+  },
+  {
+   "id": "cw-0023",
+   "title": "RS Pharmacology",
+   "status": "published",
+   "topics": [
+    "rs-pharmacology"
+   ],
+   "size": 15,
+   "content_hash": "8673bafb5f1d48616b02703080496872db776b684e0a41e89b10c87090f1f010",
+   "path": "content/crosswords/cw-0023.json"
+  },
+  {
+   "id": "cw-0024",
+   "title": "Liver Pathology",
+   "status": "published",
+   "topics": [
+    "liver-pathology"
+   ],
+   "size": 15,
+   "content_hash": "dcd05d0218d40c502774d5048640529576b981abff56bb360161336060f1136d",
+   "path": "content/crosswords/cw-0024.json"
+  },
+  {
+   "id": "cw-0025",
+   "title": "Antiepileptics",
+   "status": "published",
+   "topics": [
+    "antiepileptics"
+   ],
+   "size": 15,
+   "content_hash": "17f868d5c00057639c6d83519a3f5dbbfdfb2877d60c9cd4aa5d5f58d89c1d02",
+   "path": "content/crosswords/cw-0025.json"
+  },
+  {
+   "id": "cw-0026",
+   "title": "Stomach Pathology",
+   "status": "published",
+   "topics": [
+    "stomach-pathology"
+   ],
+   "size": 15,
+   "content_hash": "e0472db5ffa26fba909f20f5b8adbfddb2d6939c9e204ca0194d5560b31c9f86",
+   "path": "content/crosswords/cw-0026.json"
+  },
+  {
+   "id": "cw-0027",
+   "title": "Parasitic and Fungal Infections of CNS",
+   "status": "published",
+   "topics": [
+    "parasitic-and-fungal-infections-of-cns"
+   ],
+   "size": 15,
+   "content_hash": "e300269a37740cfb271bc4f598590bc567c5e43ad0301ee407e366721763bd30",
+   "path": "content/crosswords/cw-0027.json"
+  },
+  {
+   "id": "cw-0028",
+   "title": "Corticosteroids",
+   "status": "published",
+   "topics": [
+    "corticosteroids"
+   ],
+   "size": 15,
+   "content_hash": "96751879b3a67cad3fbfc9f3648e7f02fa0337d0f03eeadcb8f3c8d80c2b00fa",
+   "path": "content/crosswords/cw-0028.json"
+  },
+  {
+   "id": "cw-0029",
+   "title": "Viral Gastroenteritis",
+   "status": "published",
+   "topics": [
+    "viral-gastroenteritis"
+   ],
+   "size": 15,
+   "content_hash": "8af0e694d2f1ec8aaa3712e0297576cee767a123013eba70943bf4dd2a611bba",
+   "path": "content/crosswords/cw-0029.json"
+  },
+  {
+   "id": "cw-0030",
+   "title": "Antiparkinsonian Drugs",
+   "status": "published",
+   "topics": [
+    "antiparkinsonian-drugs"
+   ],
+   "size": 15,
+   "content_hash": "8427fd4c7756878002ea79a88bbfe64192ef620647983b0c68088b44c94c649a",
+   "path": "content/crosswords/cw-0030.json"
+  },
+  {
+   "id": "cw-0031",
+   "title": "Lung Pathology",
+   "status": "published",
+   "topics": [
+    "lung-pathology"
+   ],
+   "size": 15,
+   "content_hash": "89b6980f6b133a02c3641ee9fb3881fa9a042ce2534c5eb0ac4a80225ee6513a",
+   "path": "content/crosswords/cw-0031.json"
+  },
+  {
+   "id": "cw-0032",
+   "title": "Drugs used in Psychiatric Disorders",
+   "status": "published",
+   "topics": [
+    "drugs-used-in-psychiatric-disorders"
+   ],
+   "size": 15,
+   "content_hash": "0ce456a2f420a549c541548ce1f4b091843e4c20bd99efe1c689a1968565500c",
+   "path": "content/crosswords/cw-0032.json"
+  },
+  {
+   "id": "cw-0033",
+   "title": "Renal Pathology",
+   "status": "published",
+   "topics": [
+    "renal-pathology"
+   ],
+   "size": 15,
+   "content_hash": "e6b690f4f1e9f1dc1f92ea6bfa39f0858ac50338860c2a1b800b2f19fa37e021",
+   "path": "content/crosswords/cw-0033.json"
+  },
+  {
+   "id": "cw-0034",
+   "title": "Pertussis",
+   "status": "published",
+   "topics": [
+    "pertussis"
+   ],
+   "size": 15,
+   "content_hash": "c7adceca13e398d52efa28a2ca4dca8e91c20aa1c8de628190ea80bed53227f1",
+   "path": "content/crosswords/cw-0034.json"
+  },
+  {
+   "id": "cw-0035",
+   "title": "Bacterial Meningitis",
+   "status": "published",
+   "topics": [
+    "bacterial-meningitis"
+   ],
+   "size": 15,
+   "content_hash": "ed84886d0211127bcbd2b25c8f3b3b9712dbeb479101d00fd68c0665456b3105",
+   "path": "content/crosswords/cw-0035.json"
+  },
+  {
+   "id": "cw-0036",
+   "title": "Drugs Modulating Autacoids",
+   "status": "published",
+   "topics": [
+    "drugs-modulating-autacoids"
+   ],
+   "size": 15,
+   "content_hash": "0d6d05e581999021e90c1cfd4ea838d1aba6e3c755371a5a3214b9733f67c85b",
+   "path": "content/crosswords/cw-0036.json"
+  },
+  {
+   "id": "cw-0037",
+   "title": "Hypolipidemic Drugs",
+   "status": "published",
+   "topics": [
+    "hypolipidemic-drugs"
+   ],
+   "size": 15,
+   "content_hash": "9b182808149ebeb3e3344e0e3b3523fdf179b72bcbf0a80f534740b8df278d6f",
+   "path": "content/crosswords/cw-0037.json"
+  },
+  {
+   "id": "cw-0038",
+   "title": "NSAIDs",
+   "status": "published",
+   "topics": [
+    "nsaids"
+   ],
+   "size": 15,
+   "content_hash": "9f094d164ad04ccfe3e6167c297ef54c1387502acb9821b6a2dc3adb3e6025bf",
+   "path": "content/crosswords/cw-0038.json"
+  },
+  {
+   "id": "cw-0039",
+   "title": "Sedatives and Hypnotics",
+   "status": "published",
+   "topics": [
+    "sedatives-and-hypnotics"
+   ],
+   "size": 15,
+   "content_hash": "63255c77a9c7072f340a5297c460d81f53c3414932e1c852c8794dcb0fd2b03b",
+   "path": "content/crosswords/cw-0039.json"
+  },
+  {
+   "id": "cw-0040",
+   "title": "CVS Pathology",
+   "status": "published",
+   "topics": [
+    "cvs-pathology"
+   ],
+   "size": 15,
+   "content_hash": "439aef75774aa1b03538b69a19d55440e3d7a6cb692cb138202f4af7e7e482b6",
+   "path": "content/crosswords/cw-0040.json"
+  },
+  {
+   "id": "cw-0041",
+   "title": "Myxovirus Infections of Respiratory Tract",
+   "status": "published",
+   "topics": [
+    "myxovirus-infections-of-respiratory-tract"
+   ],
+   "size": 15,
+   "content_hash": "b26eb0ad9faf3117de579ff52498643e389d36f4b9e97e8d4dd2ae3adb7566fa",
+   "path": "content/crosswords/cw-0041.json"
+  },
+  {
+   "id": "cw-0042",
+   "title": "Adrenergic Agonists and Antagonists",
+   "status": "published",
+   "topics": [
+    "adrenergic-agonists-and-antagonists"
+   ],
+   "size": 15,
+   "content_hash": "dfa7fa7937f7714bcb8148d91a05f7585b8923a01be675d28663f1497533d34f",
+   "path": "content/crosswords/cw-0042.json"
+  },
+  {
+   "id": "cw-0043",
+   "title": "General Bacterio",
+   "status": "published",
+   "topics": [
+    "general-bacterio"
+   ],
+   "size": 15,
+   "content_hash": "7d6f0d3736a9dec54e87048bc527e2ac0c0eff72a1383ae85e632b61026e3481",
+   "path": "content/crosswords/cw-0043.json"
+  },
+  {
+   "id": "cw-0044",
+   "title": "RBC Disorders",
+   "status": "published",
+   "topics": [
+    "rbc-disorders"
+   ],
+   "size": 15,
+   "content_hash": "0064253f74ba51fa87dcd70fc37092cdee93cdbbff150f3275c27247bea99c48",
+   "path": "content/crosswords/cw-0044.json"
+  },
+  {
+   "id": "cw-0045",
+   "title": "RAAS and other Vasoactive Peptides",
+   "status": "published",
+   "topics": [
+    "raas-and-other-vasoactive-peptides"
+   ],
+   "size": 15,
+   "content_hash": "bd78ed84ad1e84328bf8dd51b4adf745211316d4434dfc9d1c9c1d1967ebdff7",
+   "path": "content/crosswords/cw-0045.json"
+  },
+  {
+   "id": "cw-0046",
+   "title": "Calcium Channel Blockers",
+   "status": "published",
+   "topics": [
+    "calcium-channel-blockers"
+   ],
+   "size": 15,
+   "content_hash": "a21046080fa516faeb14ed4f7138f103c0dcfae8c11013ae68a5176176d78df0",
+   "path": "content/crosswords/cw-0046.json"
+  },
+  {
+   "id": "cw-0047",
+   "title": "Innate and Acquired Immunity",
+   "status": "published",
+   "topics": [
+    "innate-and-acquired-immunity"
+   ],
+   "size": 15,
+   "content_hash": "89acb29a38ef606e642a461873e86b4f6bad94f22367900ec3a938de305ed6cc",
+   "path": "content/crosswords/cw-0047.json"
+  },
+  {
+   "id": "cw-0048",
+   "title": "Parasitic Infections of Hepatobiliary System",
+   "status": "published",
+   "topics": [
+    "parasitic-infections-of-hepatobiliary-system"
+   ],
+   "size": 15,
+   "content_hash": "2dcee262ba64acd29710003ab8bd4aa679370828a67c3d04c1fc934ba46db095",
+   "path": "content/crosswords/cw-0048.json"
+  },
+  {
+   "id": "cw-0049",
+   "title": "Antihypertensive Drugs",
+   "status": "published",
+   "topics": [
+    "antihypertensive-drugs"
+   ],
+   "size": 15,
+   "content_hash": "7d3db8b993a3075266830783de3fc42d8f292481468e74f8c40ae3c000acccd4",
+   "path": "content/crosswords/cw-0049.json"
+  },
+  {
+   "id": "cw-0050",
+   "title": "Antigens",
+   "status": "published",
+   "topics": [
+    "antigens"
+   ],
+   "size": 15,
+   "content_hash": "32c296b19bb11ab297ac970e26979abc0c49aae8d6a704ec2f7da1ac30fe9c50",
+   "path": "content/crosswords/cw-0050.json"
+  }
+ ]
+}
