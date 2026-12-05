@@ -79,8 +79,8 @@
   .cw-item button:disabled{background:var(--border);color:var(--text-muted);cursor:not-allowed;}
   .topic-empty{text-align:center;color:var(--text-muted);font-size:14px;padding:28px 8px;}
   .an-card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:20px 16px;text-align:center;}
-  .an-tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin:6px 0 16px;}
-  .an-tile{width:40px;height:46px;display:flex;align-items:center;justify-content:center;background:var(--bg);border:1.5px solid var(--border);border-radius:10px;font-family:var(--font-display);font-size:22px;font-weight:700;color:var(--text);}
+  .an-tiles{display:flex;flex-wrap:nowrap;justify-content:center;gap:clamp(3px,1.1vw,7px);margin:6px 0 16px;}
+  .an-tile{flex:0 1 42px;min-width:0;display:flex;align-items:center;justify-content:center;padding:.5em 0;background:var(--bg);border:1.5px solid var(--border);border-radius:min(10px,1.6vw);font-family:var(--font-display);font-size:min(22px,calc((100vw - 100px)/var(--n,8)*.62));line-height:1.1;font-weight:700;color:var(--text);}
   .an-tiles.done .an-tile{background:var(--correct-bg);border-color:var(--correct);color:var(--correct);}
   .an-hint{font-size:14px;color:var(--text);line-height:1.5;margin-bottom:14px;}
   .an-hint b{color:var(--text-muted);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;display:block;margin-bottom:3px;}
@@ -326,6 +326,22 @@
   .coming-soon-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:20px 24px;width:100%;box-shadow:0 4px 24px rgba(0,0,0,0.07);margin-bottom:20px;}
   .coming-soon-year{font-size:16px;font-weight:700;color:var(--accent);margin-bottom:4px;}
   .coming-soon-card-sub{font-size:13px;color:var(--text-muted);}
+  /* ── iPhone layout fixes ──
+     The page itself never scrolls (body is overflow:hidden), so each tall screen must be exactly one viewport high and
+     scroll INSIDE itself. Content is pushed down below the top bar and only centred when it actually fits. */
+  #start-screen,#auth-screen,#college-screen,#topics-screen,#anagram-screen{
+    height:100vh;height:100dvh;max-height:100dvh;min-height:0;overflow-x:hidden;overflow-y:auto;
+    -webkit-overflow-scrolling:touch;justify-content:flex-start;}
+  #start-screen{padding-top:calc(env(safe-area-inset-top,0px) + 68px);padding-bottom:calc(env(safe-area-inset-bottom,0px) + 32px);}
+  #auth-screen,#college-screen{padding-top:calc(env(safe-area-inset-top,0px) + 24px);padding-bottom:calc(env(safe-area-inset-bottom,0px) + 32px);}
+  #anagram-screen{padding-top:calc(env(safe-area-inset-top,0px) + 14px);}
+  #topics-screen,#anagram-screen{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 40px);}
+  #start-screen .start-content,#auth-screen .auth-content,#college-screen .auth-content{margin:auto 0;flex-shrink:0;}
+  .sub-wrap{flex-shrink:0;}
+  #topics-screen{padding-top:0;}
+  .sub-sticky{position:sticky;top:0;z-index:3;background:var(--bg);padding-top:calc(env(safe-area-inset-top,0px) + 14px);padding-bottom:4px;margin-bottom:6px;}
+  .sub-sticky .topic-search{margin-bottom:6px;}
+  .start-topbar{top:calc(env(safe-area-inset-top,0px) + 14px);}
 </style>
 
 </head>
@@ -460,12 +476,14 @@
 
 <div id="topics-screen" class="screen">
   <div class="sub-wrap">
-    <div class="sub-head">
-      <button class="sub-back" onclick="topicsBack()" aria-label="Back"><span class="ic" data-lucide="arrow-left" style="width:20px;height:20px;"></span></button>
-      <div class="sub-title" id="topics-title">Topics</div>
+    <div class="sub-sticky">
+      <div class="sub-head">
+        <button class="sub-back" onclick="topicsBack()" aria-label="Back"><span class="ic" data-lucide="arrow-left" style="width:20px;height:20px;line-height:20px;">←</span></button>
+        <div class="sub-title" id="topics-title">Topics</div>
+      </div>
+      <input class="topic-search" id="topic-search" type="search" placeholder="Search topics…" oninput="renderTopics()" autocomplete="off" autocapitalize="none" spellcheck="false" />
     </div>
     <div class="sub-note" id="topics-note">Practice any crossword whenever you like. Practice never affects the Daily Crossword or its leaderboard.</div>
-    <input class="topic-search" id="topic-search" type="search" placeholder="Search topics…" oninput="renderTopics()" autocomplete="off" autocapitalize="none" spellcheck="false" />
     <div id="topics-list"></div>
     <div class="auth-error" id="topics-msg"></div>
   </div>
@@ -474,7 +492,7 @@
 <div id="anagram-screen" class="screen">
   <div class="sub-wrap">
     <div class="sub-head">
-      <button class="sub-back" onclick="anagramBack()" aria-label="Back"><span class="ic" data-lucide="arrow-left" style="width:20px;height:20px;"></span></button>
+      <button class="sub-back" onclick="anagramBack()" aria-label="Back"><span class="ic" data-lucide="arrow-left" style="width:20px;height:20px;line-height:20px;">←</span></button>
       <div class="sub-title">Daily Anagram</div>
     </div>
     <div class="sub-note">Unscramble today's medical term. Everyone gets the same one, and there is no timer or leaderboard.</div>
@@ -1390,7 +1408,7 @@ async function openAnagram(){
 }
 function renderAnagram(mode){
   const tiles=document.getElementById('an-tiles'),hint=document.getElementById('an-hint'),ctl=document.getElementById('an-controls'),status=document.getElementById('an-status'),msg=document.getElementById('an-msg');
-  const word=w=>w.split('').map(ch=>`<span class="an-tile">${esc(ch)}</span>`).join('');
+  const word=w=>{tiles.style.setProperty('--n',String(Math.max(1,w.length)));return w.split('').map(ch=>`<span class="an-tile">${esc(ch)}</span>`).join('');};
   tiles.classList.remove('done');msg.textContent='';msg.className='an-msg';
   if(mode==='loading'||mode==='none'||mode==='error'||!ANAGRAM){
     tiles.innerHTML='';hint.textContent='';ctl.style.display='none';
